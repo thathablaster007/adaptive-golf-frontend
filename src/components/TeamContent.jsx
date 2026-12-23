@@ -64,7 +64,7 @@ const TeamContent = () => {
       onBioClick: () => setIsRakeshBioOpen(true),
     },
     {
-      name: 'Babu Fatima',
+      name: 'Babu',
       image: babuImage,
       isBio: true,
       onBioClick: () => setIsBabuBioOpen(true),
@@ -463,7 +463,7 @@ const TeamContent = () => {
             <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
               <button
                 type="button"
-                aria-label="Close Babu Fatima bio"
+                aria-label="Close Babu bio"
                 onClick={() => setIsBabuBioOpen(false)}
                 className="absolute inset-0 bg-black/50"
               />
@@ -475,7 +475,7 @@ const TeamContent = () => {
                 className="relative w-full max-w-4xl max-h-[88svh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-primary-blue/20"
               >
                 <div className="sticky top-0 bg-primary-blue text-white px-5 py-4 flex items-center justify-between">
-                  <h4 id="babu-bio-title" className="text-2xl font-quicksand font-bold">Bio for Babu Fatima</h4>
+                  <h4 id="babu-bio-title" className="text-2xl font-quicksand font-bold">Bio for Babu</h4>
                   <button
                     type="button"
                     onClick={() => setIsBabuBioOpen(false)}
@@ -488,7 +488,7 @@ const TeamContent = () => {
 
                 <div className="p-6 md:p-8 space-y-5 text-gray-800">
                   <div>
-                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Babu Fatima</h5>
+                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Babu</h5>
                     <p className="mt-1 text-lg font-semibold text-primary-green">Golf Coach | TISB School</p>
                   </div>
 
@@ -514,7 +514,7 @@ const TeamContent = () => {
                     <p className="text-2xl font-quicksand font-bold text-primary-green mb-3">Gallery</p>
                     <img
                       src={babuCoachingImage}
-                      alt="Babu Fatima coaching a golfer"
+                      alt="Babu coaching a golfer"
                       className="w-full h-auto max-h-[28rem] rounded-xl object-contain bg-gray-100 border border-gray-200 shadow-sm"
                       loading="lazy"
                       decoding="async"
