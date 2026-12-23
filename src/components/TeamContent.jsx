@@ -38,9 +38,8 @@ const TeamContent = () => {
   const coachingTeam = [
     {
       name: 'Anand M',
-      title: 'EDGA Sampler Coach',
       image: anandImage,
-      course: 'Jayachamaraja Wadiyar Golf Club, Mysore',
+      isBio: true,
     },
     {
       name: 'Prakash M',
@@ -54,9 +53,8 @@ const TeamContent = () => {
     },
     {
       name: 'Revanna B',
-      title: 'EDGA Sampler Coach',
       image: revannaImage,
-      course: 'BGS International Residential School, Bangalore',
+      isBio: true,
     },
 
     {
@@ -92,9 +90,8 @@ const TeamContent = () => {
     ].map((name) => ({ name, isPlaceholder: true })),
     {
       name: 'Balakrishnan S (Ajay)',
-      title: 'EDGA Sampler Coach',
       image: BalakrishnanImage,
-      course: 'To The Tee Golf Academy, Bangalore',
+      isBio: true,
     },
   ];
 
@@ -163,7 +160,7 @@ const TeamContent = () => {
                             />
                             <div className="absolute inset-x-3 bottom-3 bg-white/95 rounded-lg px-3 py-2 text-center border border-primary-blue/10">
                               <p className="text-lg font-quicksand font-bold text-primary-blue leading-tight">{coach.name}</p>
-                              {coach.isBio ? (
+                              {coach.isBio && coach.onBioClick ? (
                                 <button
                                   type="button"
                                   onClick={coach.onBioClick}
@@ -171,6 +168,10 @@ const TeamContent = () => {
                                 >
                                   Bio
                                 </button>
+                              ) : coach.isBio ? (
+                                <p className="mt-0.5 text-sm font-quicksand font-semibold text-primary-blue underline decoration-primary-blue/40 underline-offset-2">
+                                  Bio
+                                </p>
                               ) : (
                                 <p className="text-sm font-quicksand font-semibold text-primary-green mt-0.5">{coach.title}</p>
                               )}
@@ -312,7 +313,7 @@ const TeamContent = () => {
                     </p>
                     <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
                       <li>EDGA Sampler Coach Programme</li>
-                      <li>Inclusive Golf Coach Education Programme by The Golf Trust</li>
+                      <li>Inclusive Golf Coach Education Programme by The Golf Trust, UK</li>
                     </ul>
                   </div>
 
@@ -409,7 +410,7 @@ const TeamContent = () => {
                     </p>
                     <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
                       <li>EDGA Sampler Coach Programme</li>
-                      <li>Inclusive Golf Coach Education Programme by The Golf Trust</li>
+                      <li>Inclusive Golf Coach Education Programme by The Golf Trust, UK</li>
                     </ul>
                   </div>
 
@@ -500,7 +501,8 @@ const TeamContent = () => {
                       Adaptive Golf (G4D) - Coaching Programmes
                     </p>
                     <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
-                      <li>Inclusive Golf Coach Education Programme by The Golf Trust</li>
+                      <li>EDGA Sampler Coach Programme</li>
+                      <li>Inclusive Golf Coach Education Programme by The Golf Trust, UK</li>
                     </ul>
                   </div>
 
