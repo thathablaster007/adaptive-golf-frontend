@@ -64,7 +64,7 @@ const TeamContent = () => {
       onBioClick: () => setIsRakeshBioOpen(true),
     },
     {
-      name: 'Babu',
+      name: 'Babu S',
       image: babuImage,
       isBio: true,
       onBioClick: () => setIsBabuBioOpen(true),
@@ -475,7 +475,7 @@ const TeamContent = () => {
                 className="relative w-full max-w-4xl max-h-[88svh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-primary-blue/20"
               >
                 <div className="sticky top-0 bg-primary-blue text-white px-5 py-4 flex items-center justify-between">
-                  <h4 id="babu-bio-title" className="text-2xl font-quicksand font-bold">Bio for Babu</h4>
+                  <h4 id="babu-bio-title" className="text-2xl font-quicksand font-bold">Bio for Babu S</h4>
                   <button
                     type="button"
                     onClick={() => setIsBabuBioOpen(false)}
@@ -488,12 +488,12 @@ const TeamContent = () => {
 
                 <div className="p-6 md:p-8 space-y-5 text-gray-800">
                   <div>
-                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Babu</h5>
+                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Babu S</h5>
                     <p className="mt-1 text-lg font-semibold text-primary-green">Golf Coach | TISB School</p>
                   </div>
 
                   <p className="text-lg leading-relaxed">
-                    Babu is currently coaching at TISB School and is passionate about making golf more inclusive and accessible.
+                    Babu S is currently coaching at TISB School and is passionate about making golf more inclusive and accessible.
                   </p>
 
                   <div>
