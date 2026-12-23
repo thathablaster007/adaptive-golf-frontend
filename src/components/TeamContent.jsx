@@ -5,6 +5,14 @@ import anandImage from '../anand.jpeg';
 import prakashImage from '../prakash.jpeg';
 import revannaImage from '../revanna.jpeg';
 import BalakrishnanImage from '../Balakrishnan S.jpeg';
+import rakeshImage from '../Rakesh (2).jpeg';
+import rakeshCoachingImageOne from '../Rakesh.jpeg';
+import rakeshCoachingImageTwo from '../Rakesh (1).jpeg';
+import prakashCoachingImageOne from '../prakash m (g) (1).jpeg';
+import prakashCoachingImageTwo from '../prakash m (g) (2).jpeg';
+import prakashCoachingImageThree from '../prakash m g.jpeg';
+import babuImage from '../babu  (2).jpeg';
+import babuCoachingImage from '../babu  (1).jpeg';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -24,6 +32,9 @@ const itemVariants = {
 
 const TeamContent = () => {
   const [isBioOpen, setIsBioOpen] = useState(false);
+  const [isRakeshBioOpen, setIsRakeshBioOpen] = useState(false);
+  const [isPrakashBioOpen, setIsPrakashBioOpen] = useState(false);
+  const [isBabuBioOpen, setIsBabuBioOpen] = useState(false);
   const coachingTeam = [
     {
       name: 'Anand M',
@@ -38,6 +49,8 @@ const TeamContent = () => {
       course: 'Hyderabad Golf Club, Telangana',
       imagePosition: 'center top',
       imageTransform: 'translateY(-36px) scale(1.05)',
+      isBio: true,
+      onBioClick: () => setIsPrakashBioOpen(true),
     },
     {
       name: 'Revanna B',
@@ -46,6 +59,37 @@ const TeamContent = () => {
       course: 'BGS International Residential School, Bangalore',
     },
 
+    {
+      name: 'Rakesh G',
+      image: rakeshImage,
+      isBio: true,
+      onBioClick: () => setIsRakeshBioOpen(true),
+    },
+    {
+      name: 'Babu Fatima',
+      image: babuImage,
+      isBio: true,
+      onBioClick: () => setIsBabuBioOpen(true),
+    },
+    ...[
+      'Anup Singh',
+      'Lt Col Bipra Das Saha',
+      'Kiran Kumar A',
+      'Siya Manna',
+      'Manju BH',
+      'Raja BR',
+      'CS Madhusudan',
+      'Abhishek Jha',
+      'Col Ajay Kandpal',
+      'Yashodhara Bhalotia',
+      'S Sridhar',
+      'Rahul Kumar',
+      'Subramani Kunju',
+      'Sameer',
+      'Aryan Surya',
+      'Harikumar S',
+      'Shrikanta',
+    ].map((name) => ({ name, isPlaceholder: true })),
     {
       name: 'Balakrishnan S (Ajay)',
       title: 'EDGA Sampler Coach',
@@ -97,33 +141,53 @@ const TeamContent = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
                 {coachingTeam.map((coach) => (
-                  <div key={coach.name} className="group [perspective:1200px]">
-                    <div className="relative h-72 w-full rounded-2xl [transform-style:preserve-3d] transition-transform duration-500 group-hover:[transform:rotateY(180deg)]">
+                  <div key={coach.name} className={coach.isBio || coach.isPlaceholder ? '' : 'group [perspective:1200px]'}>
+                    <div className={`relative h-72 w-full rounded-2xl ${coach.isBio || coach.isPlaceholder ? '' : '[transform-style:preserve-3d] transition-transform duration-500 group-hover:[transform:rotateY(180deg)]'}`}>
                       <div className="absolute inset-0 rounded-2xl overflow-hidden border border-primary-blue/15 shadow-sm [backface-visibility:hidden] bg-[#f4f6fa]">
-                        <img
-                          src={coach.image}
-                          alt={coach.name}
-                          className="h-full w-full object-cover"
-                          style={{
-                            objectPosition: coach.imagePosition || 'center top',
-                            transform: coach.imageTransform || 'none',
-                          }}
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <div className="absolute inset-x-3 bottom-3 bg-white/95 rounded-lg px-3 py-2 text-center border border-primary-blue/10">
-                          <p className="text-lg font-quicksand font-bold text-primary-blue leading-tight">{coach.name}</p>
-                          <p className="text-sm font-quicksand font-semibold text-primary-green mt-0.5">{coach.title}</p>
-                        </div>
+                        {coach.isPlaceholder ? (
+                          <div className="flex h-full items-center justify-center bg-gradient-to-br from-[#f7f9ef] to-[#eef4ea] px-5 text-center">
+                            <p className="text-2xl font-quicksand font-bold text-primary-blue">{coach.name}</p>
+                          </div>
+                        ) : (
+                          <>
+                            <img
+                              src={coach.image}
+                              alt={coach.name}
+                              className="h-full w-full object-cover"
+                              style={{
+                                objectPosition: coach.imagePosition || 'center top',
+                                transform: coach.imageTransform || 'none',
+                              }}
+                              loading="lazy"
+                              decoding="async"
+                            />
+                            <div className="absolute inset-x-3 bottom-3 bg-white/95 rounded-lg px-3 py-2 text-center border border-primary-blue/10">
+                              <p className="text-lg font-quicksand font-bold text-primary-blue leading-tight">{coach.name}</p>
+                              {coach.isBio ? (
+                                <button
+                                  type="button"
+                                  onClick={coach.onBioClick}
+                                  className="mt-0.5 text-sm font-quicksand font-semibold text-primary-blue underline decoration-primary-blue/40 underline-offset-2 hover:text-primary-green"
+                                >
+                                  Bio
+                                </button>
+                              ) : (
+                                <p className="text-sm font-quicksand font-semibold text-primary-green mt-0.5">{coach.title}</p>
+                              )}
+                            </div>
+                          </>
+                        )}
                       </div>
 
-                      <div className="absolute inset-0 rounded-2xl border border-primary-green/25 bg-gradient-to-br from-[#f7f9ef] to-[#eef4ea] p-5 shadow-sm [transform:rotateY(180deg)] [backface-visibility:hidden] flex flex-col items-center justify-center text-center">
-                        <p className="text-2xl font-quicksand font-bold text-primary-blue mb-2">{coach.name}</p>
-                        <p className="text-base font-quicksand font-semibold text-primary-green mb-4">{coach.title}</p>
-                        <p className="text-sm text-gray-700 leading-relaxed">
-                          {coach.course}
-                        </p>
-                      </div>
+                      {!coach.isBio && !coach.isPlaceholder && (
+                        <div className="absolute inset-0 rounded-2xl border border-primary-green/25 bg-gradient-to-br from-[#f7f9ef] to-[#eef4ea] p-5 shadow-sm [transform:rotateY(180deg)] [backface-visibility:hidden] flex flex-col items-center justify-center text-center">
+                          <p className="text-2xl font-quicksand font-bold text-primary-blue mb-2">{coach.name}</p>
+                          <p className="text-base font-quicksand font-semibold text-primary-green mb-4">{coach.title}</p>
+                          <p className="text-sm text-gray-700 leading-relaxed">
+                            {coach.course}
+                          </p>
+                        </div>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -184,6 +248,281 @@ const TeamContent = () => {
                     <button
                       type="button"
                       onClick={() => setIsBioOpen(false)}
+                      className="px-5 py-2.5 rounded-lg bg-primary-blue text-white font-quicksand font-semibold hover:bg-primary-green transition-colors"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isRakeshBioOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+              <button
+                type="button"
+                aria-label="Close Rakesh G bio"
+                onClick={() => setIsRakeshBioOpen(false)}
+                className="absolute inset-0 bg-black/50"
+              />
+
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="rakesh-bio-title"
+                className="relative w-full max-w-4xl max-h-[88svh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-primary-blue/20"
+              >
+                <div className="sticky top-0 bg-primary-blue text-white px-5 py-4 flex items-center justify-between">
+                  <h4 id="rakesh-bio-title" className="text-2xl font-quicksand font-bold">Bio for Rakesh G</h4>
+                  <button
+                    type="button"
+                    onClick={() => setIsRakeshBioOpen(false)}
+                    className="text-3xl leading-none opacity-90 hover:opacity-100"
+                    aria-label="Close"
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <div className="p-6 md:p-8 space-y-5 text-gray-800">
+                  <div>
+                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Rakesh G</h5>
+                    <p className="mt-1 text-lg font-semibold text-primary-green">
+                      Professional Golf Coach | Mysore, Karnataka
+                    </p>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    Rakesh G is an NGAI-certified golf coach and professional golfer whose golfing journey began as a caddie in 2010. After competing in IGU amateur tournaments from 2018, he turned professional in 2021. He currently coaches at Jayachamaraja Wadiyar Golf Club (JWGC), Mysore, working with beginners, junior golfers and low-handicap players.
+                  </p>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-2">Professional Highlights</p>
+                    <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
+                      <li>NGAI-certified Golf Coach</li>
+                      <li>Professional golfer since 2021</li>
+                      <li>Coach at Jayachamaraja Wadiyar Golf Club, Mysore</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-2">
+                      Adaptive Golf (G4D) – Coaching Programmes
+                    </p>
+                    <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
+                      <li>EDGA Sampler Coach Programme</li>
+                      <li>Inclusive Golf Coach Education Programme by The Golf Trust</li>
+                    </ul>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    His training in inclusive golf coaching has strengthened his belief that golf should be accessible to everyone, regardless of ability. He is passionate about contributing to the growth of adaptive golf and creating more opportunities for persons with disabilities to experience and enjoy the game.
+                  </p>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-3">Gallery</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <img
+                        src={rakeshCoachingImageOne}
+                        alt="Rakesh G coaching golfers"
+                        className="w-full h-64 rounded-xl object-cover border border-gray-200 shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <img
+                        src={rakeshCoachingImageTwo}
+                        alt="Rakesh G coaching golfers"
+                        className="w-full h-64 rounded-xl object-cover border border-gray-200 shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setIsRakeshBioOpen(false)}
+                      className="px-5 py-2.5 rounded-lg bg-primary-blue text-white font-quicksand font-semibold hover:bg-primary-green transition-colors"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isPrakashBioOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+              <button
+                type="button"
+                aria-label="Close Prakash M bio"
+                onClick={() => setIsPrakashBioOpen(false)}
+                className="absolute inset-0 bg-black/50"
+              />
+
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="prakash-bio-title"
+                className="relative w-full max-w-4xl max-h-[88svh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-primary-blue/20"
+              >
+                <div className="sticky top-0 bg-primary-blue text-white px-5 py-4 flex items-center justify-between">
+                  <h4 id="prakash-bio-title" className="text-2xl font-quicksand font-bold">Bio for Prakash M</h4>
+                  <button
+                    type="button"
+                    onClick={() => setIsPrakashBioOpen(false)}
+                    className="text-3xl leading-none opacity-90 hover:opacity-100"
+                    aria-label="Close"
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <div className="p-6 md:p-8 space-y-5 text-gray-800">
+                  <div>
+                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Prakash M</h5>
+                    <p className="mt-1 text-lg font-semibold text-primary-green">
+                      Golf Coach | Hyderabad, Telangana
+                    </p>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    Prakash M began his golfing journey at Jayachamaraja Wadiyar Golf Club (JWGC), Mysore, at the age of 15. With extensive experience in the game, he played as a professional golfer for 7–8 years before moving into coaching. He has been teaching golf for 16 years and has been associated with Hyderabad Golf Club (HGA) since 2013. He currently holds a B-Certification from the National Golf Academy of India (NGAI).
+                  </p>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-2">Professional Highlights</p>
+                    <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
+                      <li>NGAI B-Certified Golf Instructor</li>
+                      <li>7–8 years of experience as a professional golfer</li>
+                      <li>16 years of golf coaching experience</li>
+                      <li>Golf Coach at Hyderabad Golf Club since 2013</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-2">
+                      Adaptive Golf (G4D) – Coaching Programmes
+                    </p>
+                    <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
+                      <li>EDGA Sampler Coach Programme</li>
+                      <li>Inclusive Golf Coach Education Programme by The Golf Trust</li>
+                    </ul>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    His exposure to adaptive golf has further strengthened his enthusiasm for inclusive coaching, and he looks forward to making golf accessible and enjoyable for everyone, regardless of ability.
+                  </p>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-3">Gallery</p>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <img
+                        src={prakashCoachingImageOne}
+                        alt="Prakash M coaching golfers"
+                        className="w-full h-64 rounded-xl object-cover border border-gray-200 shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <img
+                        src={prakashCoachingImageTwo}
+                        alt="Prakash M coaching golfers"
+                        className="w-full h-64 rounded-xl object-cover border border-gray-200 shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <img
+                        src={prakashCoachingImageThree}
+                        alt="Prakash M coaching golfers"
+                        className="w-full h-64 rounded-xl object-cover border border-gray-200 shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setIsPrakashBioOpen(false)}
+                      className="px-5 py-2.5 rounded-lg bg-primary-blue text-white font-quicksand font-semibold hover:bg-primary-green transition-colors"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isBabuBioOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+              <button
+                type="button"
+                aria-label="Close Babu Fatima bio"
+                onClick={() => setIsBabuBioOpen(false)}
+                className="absolute inset-0 bg-black/50"
+              />
+
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="babu-bio-title"
+                className="relative w-full max-w-4xl max-h-[88svh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-primary-blue/20"
+              >
+                <div className="sticky top-0 bg-primary-blue text-white px-5 py-4 flex items-center justify-between">
+                  <h4 id="babu-bio-title" className="text-2xl font-quicksand font-bold">Bio for Babu Fatima</h4>
+                  <button
+                    type="button"
+                    onClick={() => setIsBabuBioOpen(false)}
+                    className="text-3xl leading-none opacity-90 hover:opacity-100"
+                    aria-label="Close"
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <div className="p-6 md:p-8 space-y-5 text-gray-800">
+                  <div>
+                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Babu Fatima</h5>
+                    <p className="mt-1 text-lg font-semibold text-primary-green">Golf Coach | TISB School</p>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    Babu is currently coaching at TISB School and is passionate about making golf more inclusive and accessible.
+                  </p>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-2">
+                      Adaptive Golf (G4D) - Coaching Programmes
+                    </p>
+                    <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
+                      <li>Inclusive Golf Coach Education Programme by The Golf Trust</li>
+                    </ul>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    His training has transformed his approach to coaching, giving him greater confidence in adapting the game to different needs. He is committed to making golf welcoming and accessible to everyone.
+                  </p>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-3">Gallery</p>
+                    <img
+                      src={babuCoachingImage}
+                      alt="Babu Fatima coaching a golfer"
+                      className="w-full h-auto max-h-[28rem] rounded-xl object-contain bg-gray-100 border border-gray-200 shadow-sm"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setIsBabuBioOpen(false)}
                       className="px-5 py-2.5 rounded-lg bg-primary-blue text-white font-quicksand font-semibold hover:bg-primary-green transition-colors"
                     >
                       Close
