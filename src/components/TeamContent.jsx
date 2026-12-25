@@ -13,6 +13,7 @@ import prakashCoachingImageTwo from '../prakash m (g) (2).jpeg';
 import prakashCoachingImageThree from '../prakash m g.jpeg';
 import babuImage from '../babu  (2).jpeg';
 import babuCoachingImage from '../babu  (1).jpeg';
+import babuNewCoachingImage from '../babu s new.jpeg';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -35,11 +36,13 @@ const TeamContent = () => {
   const [isRakeshBioOpen, setIsRakeshBioOpen] = useState(false);
   const [isPrakashBioOpen, setIsPrakashBioOpen] = useState(false);
   const [isBabuBioOpen, setIsBabuBioOpen] = useState(false);
+  const [isAnandBioOpen, setIsAnandBioOpen] = useState(false);
   const coachingTeam = [
     {
       name: 'Anand M',
       image: anandImage,
       isBio: true,
+      onBioClick: () => setIsAnandBioOpen(true),
     },
     {
       name: 'Prakash M',
@@ -512,19 +515,105 @@ const TeamContent = () => {
 
                   <div>
                     <p className="text-2xl font-quicksand font-bold text-primary-green mb-3">Gallery</p>
-                    <img
-                      src={babuCoachingImage}
-                      alt="Babu coaching a golfer"
-                      className="w-full h-auto max-h-[28rem] rounded-xl object-contain bg-gray-100 border border-gray-200 shadow-sm"
-                      loading="lazy"
-                      decoding="async"
-                    />
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      <img
+                        src={babuCoachingImage}
+                        alt="Babu coaching a golfer"
+                        className="w-full h-auto max-h-[28rem] rounded-xl object-contain bg-gray-100 border border-gray-200 shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <img
+                        src={babuNewCoachingImage}
+                        alt="Babu coaching"
+                        className="w-full h-auto max-h-[28rem] rounded-xl object-contain bg-gray-100 border border-gray-200 shadow-sm"
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </div>
                   </div>
 
                   <div className="pt-2 flex justify-end">
                     <button
                       type="button"
                       onClick={() => setIsBabuBioOpen(false)}
+                      className="px-5 py-2.5 rounded-lg bg-primary-blue text-white font-quicksand font-semibold hover:bg-primary-green transition-colors"
+                    >
+                      Close
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          )}
+
+          {isAnandBioOpen && (
+            <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+              <button
+                type="button"
+                aria-label="Close Anand M bio"
+                onClick={() => setIsAnandBioOpen(false)}
+                className="absolute inset-0 bg-black/50"
+              />
+
+              <div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="anand-bio-title"
+                className="relative w-full max-w-4xl max-h-[88svh] overflow-y-auto rounded-xl bg-white shadow-2xl border border-primary-blue/20"
+              >
+                <div className="sticky top-0 bg-primary-blue text-white px-5 py-4 flex items-center justify-between">
+                  <h4 id="anand-bio-title" className="text-2xl font-quicksand font-bold">Bio for Anand M</h4>
+                  <button
+                    type="button"
+                    onClick={() => setIsAnandBioOpen(false)}
+                    className="text-3xl leading-none opacity-90 hover:opacity-100"
+                    aria-label="Close"
+                  >
+                    ×
+                  </button>
+                </div>
+
+                <div className="p-6 md:p-8 space-y-5 text-gray-800">
+                  <div>
+                    <h5 className="text-3xl font-quicksand font-bold text-primary-blue">Anand M</h5>
+                    <p className="mt-1 text-lg font-semibold text-primary-green">
+                      Golf Coach | Mysuru, Karnataka
+                    </p>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    Anand M is a B-Certified NGAI Golf Instructor with five years of experience as a professional golfer and 15 years of golf coaching experience. He has been associated with Jayachamaraja Wadiyar Golf Club (JWGC), Mysuru, as a golf coach for the past 15 years.
+                  </p>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-2">Professional Highlights</p>
+                    <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
+                      <li>NGAI B-Certified Golf Instructor</li>
+                      <li>5 years of experience as a professional golfer</li>
+                      <li>15 years of golf coaching experience</li>
+                      <li>Golf Coach at Jayachamaraja Wadiyar Golf Club, Mysuru</li>
+                    </ul>
+                  </div>
+
+                  <div>
+                    <p className="text-2xl font-quicksand font-bold text-primary-green mb-2">
+                      Adaptive Golf (G4D) – Coaching Programmes
+                    </p>
+                    <ul className="list-disc pl-6 space-y-1 text-lg leading-relaxed">
+                      <li>EDGA Sampler Coach Programme</li>
+                      <li>Inclusive Golf Coach Education Programme by The Golf Trust, UK</li>
+                    </ul>
+                  </div>
+
+                  <p className="text-lg leading-relaxed">
+                    His exposure to adaptive golf has strengthened his enthusiasm for inclusive coaching, and he looks forward to making golf accessible and enjoyable for everyone, regardless of ability.
+                  </p>
+
+                  <div className="pt-2 flex justify-end">
+                    <button
+                      type="button"
+                      onClick={() => setIsAnandBioOpen(false)}
                       className="px-5 py-2.5 rounded-lg bg-primary-blue text-white font-quicksand font-semibold hover:bg-primary-green transition-colors"
                     >
                       Close

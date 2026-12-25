@@ -31,6 +31,24 @@ const News = () => {
         "The Adaptive Golf Alliance Foundation is proud to celebrate a landmark achievement for Indian adaptive golf as our players delivered an outstanding performance at the Czech Disabled Golf Masters 2026, held at Golf Resort Black Bridge, Prague, Czech Republic.",
       path: ROUTES.newsCzechDisabledOpen,
     },
+    {
+      title: 'Seven Indian Golfers Enter the World Rankings Following the 2nd India Adaptive Golf Open 2026',
+      excerpt:
+        'For the first time in India, the tournament received WR4GD badging from EDGA Golf. Seven Indian golfers are now featured in the international rankings across three divisions.',
+      path: ROUTES.newsWR4GDRankings,
+    },
+    {
+      title: 'DP World Strengthens Its Support for Adaptive Golf in India',
+      excerpt:
+        'Through the DP World India Championship Legacy Fund, a funding commitment equivalent to £10,000 will support discovery events, coach development, and new pathways for adaptive golfers across India.',
+      path: ROUTES.newsDPWorldSupport,
+    },
+    {
+      title: 'Building Coaching Capabilities for Adaptive Golf in India – A Partnership with The Golf Trust, UK',
+      excerpt:
+        'AGAF and The Golf Trust, UK, delivered India’s first Adaptive Golf Coach Education Programme, training 28 coaches and reaching approximately 200 people with disabilities through a five-day outreach initiative.',
+      path: ROUTES.newsGolfTrustCoaching,
+    },
   ];
 
   const containerVariants = {

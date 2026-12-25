@@ -20,6 +20,9 @@ const loadNewsPostMilestone = () => import('./pages/NewsPostMilestone');
 const loadNewsPostDiscoveryDay = () => import('./pages/NewsPostDiscoveryDay');
 const loadNewsAdaptiveOpen = () => import('./pages/NewsAdaptiveOpen');
 const loadNewsCzechDisableOpen = () => import('./pages/NewsCzechDisableOpen');
+const loadNewsWR4GDRankings = () => import('./pages/NewsWR4GDRankings');
+const loadNewsDPWorldSupport = () => import('./pages/NewsDPWorldSupport');
+const loadNewsGolfTrustCoaching = () => import('./pages/NewsGolfTrustCoaching');
 const loadConnect = () => import('./pages/Connect');
 const loadBlog = () => import('./pages/Blog');
 const loadBlogPostEmpowerment = () => import('./pages/BlogPostEmpowerment');
@@ -50,6 +53,9 @@ const NewsPostMilestone = lazy(loadNewsPostMilestone);
 const NewsPostDiscoveryDay = lazy(loadNewsPostDiscoveryDay);
 const NewsAdaptiveOpen = lazy(loadNewsAdaptiveOpen);
 const NewsCzechDisableOpen = lazy(loadNewsCzechDisableOpen);
+const NewsWR4GDRankings = lazy(loadNewsWR4GDRankings);
+const NewsDPWorldSupport = lazy(loadNewsDPWorldSupport);
+const NewsGolfTrustCoaching = lazy(loadNewsGolfTrustCoaching);
 const Connect = lazy(loadConnect);
 const Blog = lazy(loadBlog);
 const BlogPostEmpowerment = lazy(loadBlogPostEmpowerment);
@@ -160,6 +166,9 @@ function App() {
             <Route path="news/where-sound-leads-the-game" element={<NewsPostDiscoveryDay />} />
             <Route path="news/india-adaptive-open-2026" element={<NewsAdaptiveOpen />} />
             <Route path="news/czech-disabled-golf-masters-2026" element={<NewsCzechDisableOpen />} />
+            <Route path="news/indian-golfers-wr4gd-rankings-2026" element={<NewsWR4GDRankings />} />
+            <Route path="news/dp-world-support-adaptive-golf-india" element={<NewsDPWorldSupport />} />
+            <Route path="news/golf-trust-adaptive-coach-education" element={<NewsGolfTrustCoaching />} />
             <Route path="connect" element={<Connect />} />
             <Route path="about-us" element={<AboutUs />} />
             <Route path="team" element={<Team />} />
