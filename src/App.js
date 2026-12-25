@@ -11,6 +11,10 @@ const loadMedia = () => import('./pages/Media');
 const loadPlayerStories = () => import('./pages/PlayerStories');
 const loadPlayerStoryDetail = () => import('./pages/PlayerStoryDetail');
 const loadMediaDiscoveryProgrammeJan26 = () => import('./pages/MediaDiscoveryProgrammeJan26');
+const loadMediaDiscoverGolfDPWorldIndia = () => import('./pages/MediaDiscoverGolfDPWorldIndia');
+const loadMediaTrustInsightAcademy = () => import('./pages/MediaTrustInsightAcademy');
+const loadMediaTrustAPD = () => import('./pages/MediaTrustAPD');
+const loadMediaAkshadaFoundation = () => import('./pages/MediaAkshadaFoundation');
 const loadMediaDiscoveryDayVisualImpairment = () => import('./pages/MediaDiscoveryDayVisualImpairment');
 const loadMediaAdaptiveGolfTournament = () => import('./pages/MediaAdaptiveGolfTournament');
 const loadGetInvolved = () => import('./pages/GetInvolved');
@@ -44,6 +48,10 @@ const Media = lazy(loadMedia);
 const PlayerStories = lazy(loadPlayerStories);
 const PlayerStoryDetail = lazy(loadPlayerStoryDetail);
 const MediaDiscoveryProgrammeJan26 = lazy(loadMediaDiscoveryProgrammeJan26);
+const MediaDiscoverGolfDPWorldIndia = lazy(loadMediaDiscoverGolfDPWorldIndia);
+const MediaTrustInsightAcademy = lazy(loadMediaTrustInsightAcademy);
+const MediaTrustAPD = lazy(loadMediaTrustAPD);
+const MediaAkshadaFoundation = lazy(loadMediaAkshadaFoundation);
 const MediaDiscoveryDayVisualImpairment = lazy(loadMediaDiscoveryDayVisualImpairment);
 const MediaAdaptiveGolfTournament = lazy(loadMediaAdaptiveGolfTournament);
 const GetInvolved = lazy(loadGetInvolved);
@@ -149,6 +157,10 @@ function App() {
             <Route path="media/player-stories" element={<PlayerStories />} />
             <Route path="media/player-stories/:slug" element={<PlayerStoryDetail />} />
             <Route path="media/discovery-programme-26-jan-2026" element={<MediaDiscoveryProgrammeJan26 />} />
+            <Route path="media/discover-golf-dpworld-india-14-october-2026" element={<MediaDiscoverGolfDPWorldIndia />} />
+            <Route path="media/experience-golf-golf-trust-insight-academy-14-november-2026" element={<MediaTrustInsightAcademy />} />
+            <Route path="media/experience-golf-golf-trust-apd-14-november-2026" element={<MediaTrustAPD />} />
+            <Route path="media/discover-golf-bangalore-golf-club-akshada-foundation-15-november-2026" element={<MediaAkshadaFoundation />} />
             <Route path="media/discovery-day-visual-impairment-participants" element={<MediaDiscoveryDayVisualImpairment />} />
             <Route path="media/adaptive-golf-tournament" element={<MediaAdaptiveGolfTournament />} />
             <Route path="blog" element={<Blog />} />

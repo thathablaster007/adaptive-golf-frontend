@@ -18,6 +18,22 @@ const Media = () => {
           path: '/media/discovery-programme-26-jan-2026',
         },
         {
+          label: 'Discover Golf - DPWORLD India event - 14 October 2026',
+          path: '/media/discover-golf-dpworld-india-14-october-2026',
+        },
+        {
+          label: 'Experience Golf in collaboration with The Golf Trust - Insight Academy - 14 November 2026',
+          path: '/media/experience-golf-golf-trust-insight-academy-14-november-2026',
+        },
+        {
+          label: 'Experience Golf in collaboration with The Golf Trust - APD - 14 November 2026',
+          path: '/media/experience-golf-golf-trust-apd-14-november-2026',
+        },
+        {
+          label: 'Discover Golf at Bangalore Golf Club - Akshada Foundation - 15 November 2026',
+          path: '/media/discover-golf-bangalore-golf-club-akshada-foundation-15-november-2026',
+        },
+        {
           label: 'Discovery Day for Visual Impairment Participants',
           path: '/media/discovery-day-visual-impairment-participants',
         },
