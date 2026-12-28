@@ -59,8 +59,13 @@ const Media = () => {
     {
       id: 'workshops',
       label: 'Adaptive Coach Workshops',
-      description: 'Workshop dates, locations, and registration information will be shared soon.',
-      programmes: [],
+      description: 'Explore photo galleries from adaptive coach education programmes.',
+      programmes: [
+        {
+          label: 'Inclusive Golf Coach Education Programme - The Golf Trust - 15 & 16 November 2026',
+          path: '/media/adaptive-coach-workshop-inclusive-golf-coach-education-golf-trust-15-16-november-2026',
+        },
+      ],
     },
   ];
 

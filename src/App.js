@@ -15,6 +15,7 @@ const loadMediaDiscoverGolfDPWorldIndia = () => import('./pages/MediaDiscoverGol
 const loadMediaTrustInsightAcademy = () => import('./pages/MediaTrustInsightAcademy');
 const loadMediaTrustAPD = () => import('./pages/MediaTrustAPD');
 const loadMediaAkshadaFoundation = () => import('./pages/MediaAkshadaFoundation');
+const loadMediaBGCCoachWorkshop = () => import('./pages/MediaBGCCoachWorkshop');
 const loadMediaDiscoveryDayVisualImpairment = () => import('./pages/MediaDiscoveryDayVisualImpairment');
 const loadMediaAdaptiveGolfTournament = () => import('./pages/MediaAdaptiveGolfTournament');
 const loadGetInvolved = () => import('./pages/GetInvolved');
@@ -52,6 +53,7 @@ const MediaDiscoverGolfDPWorldIndia = lazy(loadMediaDiscoverGolfDPWorldIndia);
 const MediaTrustInsightAcademy = lazy(loadMediaTrustInsightAcademy);
 const MediaTrustAPD = lazy(loadMediaTrustAPD);
 const MediaAkshadaFoundation = lazy(loadMediaAkshadaFoundation);
+const MediaBGCCoachWorkshop = lazy(loadMediaBGCCoachWorkshop);
 const MediaDiscoveryDayVisualImpairment = lazy(loadMediaDiscoveryDayVisualImpairment);
 const MediaAdaptiveGolfTournament = lazy(loadMediaAdaptiveGolfTournament);
 const GetInvolved = lazy(loadGetInvolved);
@@ -161,6 +163,7 @@ function App() {
             <Route path="media/experience-golf-golf-trust-insight-academy-14-november-2026" element={<MediaTrustInsightAcademy />} />
             <Route path="media/experience-golf-golf-trust-apd-14-november-2026" element={<MediaTrustAPD />} />
             <Route path="media/discover-golf-bangalore-golf-club-akshada-foundation-15-november-2026" element={<MediaAkshadaFoundation />} />
+            <Route path="media/adaptive-coach-workshop-inclusive-golf-coach-education-golf-trust-15-16-november-2026" element={<MediaBGCCoachWorkshop />} />
             <Route path="media/discovery-day-visual-impairment-participants" element={<MediaDiscoveryDayVisualImpairment />} />
             <Route path="media/adaptive-golf-tournament" element={<MediaAdaptiveGolfTournament />} />
             <Route path="blog" element={<Blog />} />
