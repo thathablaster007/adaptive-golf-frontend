@@ -54,6 +54,10 @@ const Media = () => {
           label: 'India Adaptive Open 2026',
           path: '/media/adaptive-golf-tournament',
         },
+        {
+          label: '2nd India Adaptive Golf Open 2026',
+          path: '/media/2nd-india-adaptive-golf-open-2026',
+        },
       ],
     },
     {

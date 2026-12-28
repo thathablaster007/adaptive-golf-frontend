@@ -18,6 +18,7 @@ const loadMediaAkshadaFoundation = () => import('./pages/MediaAkshadaFoundation'
 const loadMediaBGCCoachWorkshop = () => import('./pages/MediaBGCCoachWorkshop');
 const loadMediaDiscoveryDayVisualImpairment = () => import('./pages/MediaDiscoveryDayVisualImpairment');
 const loadMediaAdaptiveGolfTournament = () => import('./pages/MediaAdaptiveGolfTournament');
+const loadMediaAGT2 = () => import('./pages/MediaAGT2');
 const loadGetInvolved = () => import('./pages/GetInvolved');
 const loadDonate = () => import('./pages/Donate');
 const loadNews = () => import('./pages/News');
@@ -56,6 +57,7 @@ const MediaAkshadaFoundation = lazy(loadMediaAkshadaFoundation);
 const MediaBGCCoachWorkshop = lazy(loadMediaBGCCoachWorkshop);
 const MediaDiscoveryDayVisualImpairment = lazy(loadMediaDiscoveryDayVisualImpairment);
 const MediaAdaptiveGolfTournament = lazy(loadMediaAdaptiveGolfTournament);
+const MediaAGT2 = lazy(loadMediaAGT2);
 const GetInvolved = lazy(loadGetInvolved);
 const Donate = lazy(loadDonate);
 const News = lazy(loadNews);
@@ -166,6 +168,7 @@ function App() {
             <Route path="media/adaptive-coach-workshop-inclusive-golf-coach-education-golf-trust-15-16-november-2026" element={<MediaBGCCoachWorkshop />} />
             <Route path="media/discovery-day-visual-impairment-participants" element={<MediaDiscoveryDayVisualImpairment />} />
             <Route path="media/adaptive-golf-tournament" element={<MediaAdaptiveGolfTournament />} />
+            <Route path="media/2nd-india-adaptive-golf-open-2026" element={<MediaAGT2 />} />
             <Route path="blog" element={<Blog />} />
             <Route path="blog/more-than-a-game" element={<BlogPostEmpowerment />} />
             <Route path="blog/power-of-volunteers" element={<BlogPostVolunteers />} />
