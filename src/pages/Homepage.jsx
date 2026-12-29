@@ -5,18 +5,14 @@ import Button from '../components/Button';
 import HeroSlideshow from '../components/HeroSlideshow';
 import InstagramFeed from '../components/InstagramFeed';
 import { ROUTES } from '../config/navigation';
-import ankushHeroImage from '../Ankush Saha.jpeg';
-import ranveerHeroImage from '../ranveer.jpeg';
-import vishwaHeroImage from '../Vishwa Bhatiya.jpeg';
+import heroImage from '../hero1.jpg';
+import heroImage2a from '../hero new (1).jpeg';
+import heroImage2b from '../hero new (2).jpeg';
+import heroImage2c from '../hero new (3).jpeg';
+import heroImage2d from '../hero new (4).jpeg';
+import finalHeroImage from '../hero last new.jpeg';
 import nandanFour from '../Nandan (4).jpeg';
 import { PLAYER_STORY_BY_SLUG } from '../data/playerStories';
-import title2a from '../assets/hero/title-2a.jpg';
-import title2b from '../assets/hero/title-2b.jpg';
-import title2c from '../assets/hero/title-2c.jpg';
-import title2d from '../assets/hero/title-2d.jpg';
-import title3a from '../assets/hero/title-3a.jpg';
-import title3b from '../assets/hero/title-3b.jpg';
-import title3c from '../assets/hero/title-3c.jpg';
 import title1BlogCard from '../Title 1.JPG';
 import blogImage2 from '../IMG_1883.JPG';
 import blogImage3 from '../IMG_0780.jpeg';
@@ -41,6 +37,7 @@ import logoSpecialOlympics from '../sob-1.png';
 import logoCzech from '../Czech_logo.png';
 import logoMacao from '../macao logo.jpg';
 import GolfTrustPartnerLogo from '../Golf_Trust.jpeg';
+import aryanFoundationLogo from '../aryan foundation.jpeg';
 import mediaImpactPartner2Logo from '../180Golf.png';
 import totheteesponderLogo from '../totheteesponder.jpg';
 import GoSportsLogo from '../unnamed (10).png';
@@ -49,7 +46,7 @@ import logoDunkirk from '../dunkirk.jpg';
 
 
 
-const CRITICAL_HERO_IMAGES = [ankushHeroImage, ranveerHeroImage, vishwaHeroImage, nandanFour];
+const CRITICAL_HERO_IMAGES = [heroImage];
 
 const Homepage = () => {
   const [hasBlogRailStarted, setHasBlogRailStarted] = useState(false);
@@ -60,16 +57,12 @@ const Homepage = () => {
   const facesPreviewSectionRef = useRef(null);
 
   useEffect(() => {
-    const viewportWidth = window.innerWidth;
-    const panelsToPreload = viewportWidth >= 1024 ? 3 : viewportWidth >= 640 ? 2 : 1;
-    const criticalImagesForViewport = CRITICAL_HERO_IMAGES.slice(0, panelsToPreload);
-
-    const preloadLinks = criticalImagesForViewport.map((imageSrc, index) => {
+    const preloadLinks = CRITICAL_HERO_IMAGES.map((imageSrc) => {
       const link = document.createElement('link');
       link.rel = 'preload';
       link.as = 'image';
       link.href = imageSrc;
-      link.setAttribute('fetchpriority', index === 0 ? 'high' : 'auto');
+      link.setAttribute('fetchpriority', 'high');
       document.head.appendChild(link);
       return link;
     });
@@ -185,39 +178,25 @@ const Homepage = () => {
   };
 
   // Hero slideshow data
-  const nandanName = PLAYER_STORY_BY_SLUG['nandan-s']?.name || 'Nandan S';
   const heroSlides = [
     {
-      images: [ankushHeroImage, ranveerHeroImage, vishwaHeroImage, nandanFour],
-      desktopStitchedPanelCount: 4,
-      imagePositions: ['center 22%', 'center 22%', 'center 20%', 'center 22%'],
-      imagePositionsTablet: ['center 22%', 'center 22%', 'center 20%', 'center 22%'],
-      imagePositionsMobile: ['center 22%', 'center 22%', 'center 20%', 'center 22%'],
-      imagePositionsXs: ['center 22%', 'center 22%', 'center 20%', 'center 22%'],
-      imageCaptions: ['Ankush Saha', null, 'Vishwa Vardhan Bhati', nandanName],
-      floatingCaption: 'Ranveer Singh Saini',
-      floatingCaptionTargetImageIndex: 1,
+      image: heroImage,
+      imagePosition: 'center center',
       topText: 'Experience Golf',
       bottomText: 'Your Way',
-      taglines: [],
-      showButtons: false,
     },
     {
-      images: [title2a, title2b, title2c, title2d],
-      imagePositions: ['center center', 'center 68%', 'center 64%', 'center 50%'],
-      desktopStitchedPanelCount: 4,
+      images: [heroImage2a, heroImage2b, heroImage2c, heroImage2d],
+      keepImagesTogether: true,
+      responsiveImageGrid: true,
       topText: 'Every swing defines limits',
       bottomText: 'and defines possibility',
-      taglines: [],
-      showButtons: false,
     },
     {
-      images: [title3a, title3b, title3c],
-      imagePositions: ['center 22%', 'center 20%', 'center 22%'],
+      image: finalHeroImage,
+      imagePosition: 'center center',
       topText: 'Inclusion Begins',
       bottomText: 'with a Voice',
-      taglines: [],
-      showButtons: false,
     },
   ];
 
@@ -816,36 +795,53 @@ const Homepage = () => {
 
       <motion.section variants={itemVariants} className="py-12 md:py-16 bg-[#e8ede6]">
         <div className="container-custom max-w-7xl">
-          <div className="flex flex-col h-full">
-            <h2 className="text-3xl md:text-4xl font-quicksand font-bold text-primary-blue mb-6 text-center">
-              Capacity Building & Ecosystem Development Partner
-            </h2>
-            <div className="rounded-2xl border border-primary-green/25 bg-white/90 p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center max-w-md mx-auto w-full">
-              <img
-                src={GoSportsLogo}
-                alt="Go Sports Logo"
-                className="w-full h-20 md:h-24 object-contain"
-                loading="lazy"
-                decoding="async"
-              />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-stretch">
+            <div className="flex flex-col h-full">
+              <h2 className="text-3xl md:text-4xl font-quicksand font-bold text-primary-blue mb-6 text-center">
+                Capacity Building & Ecosystem Development Partner
+              </h2>
+              <div className="flex-1 rounded-2xl border border-primary-green/25 bg-white/90 p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center w-full">
+                <img
+                  src={GoSportsLogo}
+                  alt="Go Sports Logo"
+                  className="w-full h-20 md:h-24 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div className="flex flex-col h-full">
+              <h2 className="text-3xl md:text-4xl font-quicksand font-bold text-primary-blue mb-6 text-center">
+                International Relations Partner
+              </h2>
+              <div className="flex-1 rounded-2xl border border-primary-green/25 bg-white/90 p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center w-full">
+                <img
+                  src={GolfTrustPartnerLogo}
+                  alt="International Relations Partner"
+                  className="w-full h-20 md:h-24 object-contain"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
             </div>
           </div>
         </div>
       </motion.section>
 
-      {/* CSR & Media Partners Section */}
+      {/* Program Support & CSR Partners Section */}
       <motion.section variants={itemVariants} className="py-12 md:py-16 bg-[#f2f1ea]">
         <div className="container-custom max-w-7xl">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-stretch">
-            {/* International Relations Partner */}
+            {/* Program Support Partner */}
             <div className="flex flex-col h-full">
               <h2 className="text-3xl md:text-4xl font-quicksand font-bold text-primary-blue mb-6 text-center">
-                International Relations Partner
+                Program Support Partner
               </h2>
               <div className="rounded-2xl border border-primary-green/25 bg-white/90 p-6 md:p-8 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center max-w-md mx-auto w-full">
                 <img
-                  src={GolfTrustPartnerLogo}
-                  alt="International Relations Partner"
+                  src={aryanFoundationLogo}
+                  alt="Program Support Partner"
                   className="w-full h-20 md:h-24 object-contain"
                   loading="lazy"
                   decoding="async"

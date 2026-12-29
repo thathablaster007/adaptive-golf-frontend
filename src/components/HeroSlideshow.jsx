@@ -26,6 +26,14 @@ const HeroSlideshow = ({ slides, autoPlay = true, autoPlayInterval = 6000 }) => 
         return;
       }
 
+      if (slide.keepImagesTogether) {
+        expanded.push({
+          ...slide,
+          panelIndexes: slide.images.map((_, index) => index),
+        });
+        return;
+      }
+
       const desktopPanelCount = Number.isInteger(slide.desktopStitchedPanelCount)
         ? slide.desktopStitchedPanelCount
         : null;
@@ -163,7 +171,10 @@ const HeroSlideshow = ({ slides, autoPlay = true, autoPlayInterval = 6000 }) => 
         >
           <div className="absolute inset-0">
             {slide.images && slide.panelIndexes ? (
-              <div className="h-full w-full flex">
+              <div className={slide.responsiveImageGrid
+                ? 'grid h-full w-full grid-cols-2 md:grid-cols-4'
+                : 'h-full w-full flex'}
+              >
                 {slide.panelIndexes.map((idx) => {
                   const panelWidthPercent = 100 / slide.panelIndexes.length;
 
@@ -171,7 +182,7 @@ const HeroSlideshow = ({ slides, autoPlay = true, autoPlayInterval = 6000 }) => 
                   <div
                     key={`${index}-${idx}`}
                     className="hero-slide-panel relative h-full shrink-0"
-                    style={{
+                    style={slide.responsiveImageGrid ? undefined : {
                       flexBasis: `${panelWidthPercent}%`,
                       maxWidth: `${panelWidthPercent}%`,
                     }}
