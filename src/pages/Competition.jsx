@@ -103,8 +103,17 @@ const Competition = () => {
       </motion.section>
 
       {/* Subsections */}
-      <motion.section variants={itemVariants} className="section-padding bg-white">
+      <motion.section variants={itemVariants} className="py-10 md:py-12 bg-white">
         <div className="container-custom">
+          <div className="max-w-4xl mx-auto text-center mb-8 md:mb-10">
+            <h2 className="text-3xl md:text-4xl font-quicksand font-bold text-primary-blue mb-3 leading-tight">
+              From Training to Tournament
+            </h2>
+            <p className="text-lg md:text-xl text-gray-800 leading-relaxed">
+              Progress from structured development into competitive play. Access national events and pathways toward world rankings.
+            </p>
+            <div className="w-20 h-1 bg-primary-green/60 rounded-full mx-auto mt-6" />
+          </div>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-14 items-start">
             {/* Sidebar */}
             <div className="lg:col-span-4">

@@ -110,8 +110,17 @@ const Media = () => {
       </motion.section>
 
       {/* Introduction Section */}
-      <motion.section variants={itemVariants} className="section-padding bg-[#f2f1ea]">
+      <motion.section variants={itemVariants} className="py-10 md:py-12 bg-[#f2f1ea]">
         <div className="container-custom max-w-5xl mx-auto">
+          <div className="max-w-4xl mx-auto text-center mb-8 md:mb-10">
+            <h2 className="text-3xl md:text-4xl font-quicksand font-bold text-primary-blue mb-3 leading-tight">
+              Stories. Moments. Impact in Motion.
+            </h2>
+            <p className="text-lg md:text-xl text-gray-800 leading-relaxed">
+              Explore highlights from clinics, tournaments, workshops and media features. A visual journey of adaptive golf in action.
+            </p>
+            <div className="w-20 h-1 bg-primary-green/60 rounded-full mx-auto mt-6" />
+          </div>
           <h2 className="text-4xl md:text-5xl font-quicksand font-bold text-primary-blue text-center mb-4">Photo Library</h2>
           <p className="text-2xl md:text-3xl font-quicksand font-semibold text-primary-green text-center mb-8">
             Moments that capture the spirit of inclusion.

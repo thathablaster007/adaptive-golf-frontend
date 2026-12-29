@@ -123,11 +123,17 @@ const TryGolf = () => {
       </motion.section>
 
       {/* Learn to Play Section */}
-      <motion.section variants={itemVariants} className="section-padding bg-[#f2f1ea]">
+      <motion.section variants={itemVariants} className="py-10 md:py-12 bg-[#f2f1ea]">
         <div className="container-custom max-w-4xl mx-auto">
           <motion.div variants={itemVariants}>
             <div className="px-4 md:px-10 py-2 text-center">
-              <div className="w-28 h-1 bg-primary-green/45 rounded-full mx-auto mb-8" />
+              <h2 className="text-3xl md:text-4xl font-quicksand font-bold text-primary-blue mb-3 leading-tight">
+                Step into the game. Discover what's possible.
+              </h2>
+              <p className="text-lg md:text-xl text-gray-800 leading-relaxed">
+                From your first introduction to structured clinics and specialised workshops, AGAF creates accessible pathways for everyone to experience golf — their way.
+              </p>
+              <div className="w-20 h-1 bg-primary-green/60 rounded-full mx-auto my-6" />
               <p className="text-xl md:text-2xl text-gray-800 leading-relaxed mb-8">
                 Golf is a game of rhythm, focus, and possibility. Through adaptive instruction and supportive coaching, we make it accessible for everyone — regardless of ability. Start at your own pace. Build confidence with every swing.
               </p>

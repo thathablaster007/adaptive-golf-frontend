@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Button from '../components/Button';
 import HeroSlideshow from '../components/HeroSlideshow';
+import InstagramFeed from '../components/InstagramFeed';
 import { ROUTES } from '../config/navigation';
 import ankushHeroImage from '../Ankush Saha.jpeg';
 import ranveerHeroImage from '../ranveer.jpeg';
@@ -22,9 +23,6 @@ import blogImage3 from '../IMG_0780.jpeg';
 import blogImage4 from '../IMG_BLOG4_1.jpg';
 import blogAnkush from '../blog_ankush (3).jpeg';
 import blogCol from '../BlogCol.jpeg';
-import tryGolfHomeImage from '../Try Golf_Home.JPG';
-import competitionHomeImage from '../Comeptition_Home.JPG';
-import mediaHomeImage from '../Media_Home.JPG';
 import medalGold from '../unnamed.png';
 import medalSilver from '../silver_medal.png';
 import medalBronze from '../Bronze_medal.png';
@@ -56,6 +54,10 @@ const CRITICAL_HERO_IMAGES = [ankushHeroImage, ranveerHeroImage, vishwaHeroImage
 const Homepage = () => {
   const [hasBlogRailStarted, setHasBlogRailStarted] = useState(false);
   const blogPreviewSectionRef = useRef(null);
+  const [hasVideoRailStarted, setHasVideoRailStarted] = useState(false);
+  const videoPreviewSectionRef = useRef(null);
+  const [hasFacesRailStarted, setHasFacesRailStarted] = useState(false);
+  const facesPreviewSectionRef = useRef(null);
 
   useEffect(() => {
     const viewportWidth = window.innerWidth;
@@ -100,6 +102,46 @@ const Homepage = () => {
 
     return () => observer.disconnect();
   }, [hasBlogRailStarted]);
+
+  useEffect(() => {
+    if (!videoPreviewSectionRef.current || hasVideoRailStarted) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+
+        if (entry.isIntersecting) {
+          setHasVideoRailStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(videoPreviewSectionRef.current);
+
+    return () => observer.disconnect();
+  }, [hasVideoRailStarted]);
+
+  useEffect(() => {
+    if (!facesPreviewSectionRef.current || hasFacesRailStarted) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const [entry] = entries;
+
+        if (entry.isIntersecting) {
+          setHasFacesRailStarted(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    observer.observe(facesPreviewSectionRef.current);
+
+    return () => observer.disconnect();
+  }, [hasFacesRailStarted]);
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -179,36 +221,69 @@ const Homepage = () => {
     },
   ];
 
-  const pathways = [
+  const videoPreviewItems = [
     {
-      id: 'try-golf',
-      title: 'Step into the game. Discover what\'s possible.',
-      description: 'From your first introduction to structured clinics and specialised workshops, AGAF creates accessible pathways for everyone to experience golf — their way.',
-      image: tryGolfHomeImage,
-      cta: 'Explore',
-      path: ROUTES.tryGolf,
-      accent: 'lime',
+      id: 'tJdX54zQCko',
+      title: 'Beyond Vision, Beyond Boundaries | An Inclusive Golf Clinic',
+      description: 'An inclusive clinic showing how golf can be adapted to welcome visually impaired participants.',
+      url: 'https://www.youtube.com/watch?v=tJdX54zQCko',
     },
     {
-      id: 'competition',
-      title: 'From Training to Tournament',
-      description: 'Progress from structured development into competitive play. Access national events and pathways toward world rankings.',
-      image: competitionHomeImage,
-      imagePosition: 'top',
-      cta: 'Learn More',
-      path: ROUTES.competition,
-      accent: 'lime',
+      id: 'K1NIGlQt2Gw',
+      title: '@TheGolfTrustUK Building Skills. Breaking Barriers. Making Golf Inclusive.',
+      description: 'The Golf Trust shares how coaching and access help make golf more inclusive.',
+      url: 'https://www.youtube.com/watch?v=K1NIGlQt2Gw&t=3s',
     },
     {
-      id: 'media',
-      title: 'Stories. Moments. Impact in Motion.',
-      description: 'Explore highlights from clinics, tournaments, workshops and media features. A visual journey of adaptive golf in action.',
-      image: mediaHomeImage,
-      cta: 'View Media',
-      path: ROUTES.media,
-      accent: 'lime',
+      id: '5LJJjyyOEEk',
+      title: "Inclusion is not just about opening doors. It's about creating opportunities.",
+      description: 'A reminder that inclusion means creating meaningful opportunities to take part.',
+      url: 'https://www.youtube.com/watch?v=5LJJjyyOEEk',
+    },
+    {
+      id: 'WPEM40afFfU',
+      title: '2nd India Adaptive Golf Open 2026: A shared passion and stronger community',
+      description: 'Moments from the 2nd India Adaptive Golf Open and the community around the game.',
+      url: 'https://www.youtube.com/watch?v=WPEM40afFfU&t=1s',
+    },
+    {
+      id: 'sKEOh7B-bk8',
+      title: 'Adaptive Golf Discovery Clinic | In Collaboration with DP World',
+      description: 'A discovery clinic celebrating access to sport and golf for all.',
+      url: 'https://www.youtube.com/watch?v=sKEOh7B-bk8&t=3s',
+    },
+    {
+      id: 'BwYduwm4rP0',
+      title: 'India Adaptive Open | 1–3 June 2026',
+      description: 'Highlights from the first India Adaptive Open, held from 1 to 3 June 2026.',
+      url: 'https://www.youtube.com/watch?v=BwYduwm4rP0',
+    },
+    {
+      id: '5WbyuBjvdFM',
+      title: 'Can Visually Impaired People Play Golf? | Adaptive Golf Alliance x Golf & Beyond',
+      description: 'A conversation about how visually impaired golfers can experience the game.',
+      url: 'https://www.youtube.com/watch?v=5WbyuBjvdFM',
+    },
+    {
+      id: '4FLcXSsESt0',
+      title: 'He Lost a Limb, Not His Game: Vishwa Bhati on Adaptive Golf',
+      description: 'Vishwa Bhati shares his journey and experience playing adaptive golf.',
+      url: 'https://www.youtube.com/watch?v=4FLcXSsESt0&t=9s',
+    },
+    {
+      id: '3t9FSG7bjUo',
+      title: 'Out of Bounds - Short Film | Real Stories of Adaptive Golf',
+      description: 'A short film featuring real stories that change how we see adaptive golf.',
+      url: 'https://www.youtube.com/watch?v=3t9FSG7bjUo&t=1s',
+    },
+    {
+      id: 'IOSTp781MVA',
+      title: 'He Lost One Hand... But Still Plays Golf | Alok Jain',
+      description: 'Alok Jain shares his story of continuing to play golf after losing one hand.',
+      url: 'https://www.youtube.com/watch?v=IOSTp781MVA',
     },
   ];
+  const loopingVideoPreviewItems = [...videoPreviewItems, ...videoPreviewItems];
 
   const blogPreviewPosts = [
     {
@@ -259,51 +334,11 @@ const Homepage = () => {
 
   const facesOfAdaptiveGolf = [
     {
-      name: 'Ranveer Singh Saini',
-      medalImage: medalGold,
-      medalAlt: 'Gold medal',
-      faceImage: ranveer2Image,
-      faceImagePosition: 'center 35%',
-      achievements: [
-        {
-          title: 'Special Olympics World Games Berlin 2023',
-          logo: logoBerlin2023,
-          logoClassName: 'h-24 w-auto',
-        },
-        {
-          title: 'Special Olympics World Games Los Angeles 2015',
-          logo: logoLosAngeles2015,
-          logoClassName: 'h-20 w-auto',
-        },
-      ],
-    },
-    {
-      name: 'Ankush Saha',
-      medalImage: medalGold,
-      medalAlt: 'Gold medal',
-      medalImage2: medalBronze,
-      medalAlt2: 'Bronze medal',
-      faceImage: ankushImage,
-      faceImagePosition: 'center 12%',
-      achievements: [
-        {
-          title: 'Special Olympics World Games Abu Dhabi 2019',
-          logo: logoAbuDhabi2019,
-          logoClassName: 'h-24 w-auto',
-        },
-        {
-          title: 'Czech Disabled Golf Masters 2026',
-          logo: logoCzech,
-          logoClassName: 'h-24 w-auto',
-        },
-      ],
-    },
-    {
       name: 'Vishwa Vardhan Bhati',
       wagrLogo,
-      wagrRank_Gross: 466,
-      wagrRank_Nett: 303,
-      wagrRank_Stableford: 184,
+      wagrRank_Gross: 549,
+      wagrRank_Nett: 277,
+      wagrRank_Stableford: 247,
       medalImage: medalSilver,
       medalAlt: 'Silver medal',
       faceImage: vishwaImage,
@@ -332,9 +367,33 @@ const Homepage = () => {
       ],
     },
     {
+      name: 'Ankush Saha',
+      medalImage: medalGold,
+      medalAlt: 'Gold medal',
+      medalImage2: medalBronze,
+      medalAlt2: 'Bronze medal',
+      faceImage: ankushImage,
+      faceImagePosition: 'center 12%',
+      achievements: [
+        {
+          title: 'Special Olympics World Games Abu Dhabi 2019',
+          logo: logoAbuDhabi2019,
+          logoClassName: 'h-24 w-auto',
+        },
+        {
+          title: 'Czech Disabled Golf Masters 2026',
+          logo: logoCzech,
+          logoClassName: 'h-24 w-auto',
+        },
+      ],
+    },
+    {
       name: 'Nandan Sadanand',
       medalImage: medalGold,
       medalAlt: 'Gold medal',
+      wagrLogo,
+      wagrRank_Nett: 636,
+      wagrRank_Stableford: 245,
       faceImage: nandanFour,
       faceImagePosition: 'center 12%',
       achievements: [
@@ -350,7 +409,62 @@ const Homepage = () => {
         },
       ],
     },
-
+    {
+      name: 'Ranveer Singh Saini',
+      medalImage: medalGold,
+      medalAlt: 'Gold medal',
+      faceImage: ranveer2Image,
+      faceImagePosition: 'center 35%',
+      achievements: [
+        {
+          title: 'Special Olympics World Games Berlin 2023',
+          logo: logoBerlin2023,
+          logoClassName: 'h-24 w-auto',
+        },
+        {
+          title: 'Special Olympics World Games Los Angeles 2015',
+          logo: logoLosAngeles2015,
+          logoClassName: 'h-20 w-auto',
+        },
+      ],
+    },
+    {
+      name: 'Brig. Rajender Singh Rawat (Retd.)',
+      wagrLogo,
+      wagrRank_Gross: 499,
+      wagrRank_Nett: 453,
+      faceImage: PLAYER_STORY_BY_SLUG['rajender-singh-rawat'].faceImage,
+      achievements: [],
+    },
+    {
+      name: 'Col. Ravinder Kumar Chauhan',
+      wagrLogo,
+      wagrRank_Gross: 580,
+      wagrRank_Nett: 483,
+      faceImage: PLAYER_STORY_BY_SLUG['col-ravinder-kumar-chauhan'].faceImage,
+      achievements: [],
+    },
+    {
+      name: 'Thumbe Sundeep Rao',
+      wagrLogo,
+      wagrRank_Stableford: 333,
+      faceImage: PLAYER_STORY_BY_SLUG['sundeep-rao'].faceImage,
+      achievements: [],
+    },
+    {
+      name: 'Moses Chowdari Gorrepati',
+      wagrLogo,
+      wagrRank_Stableford: 343,
+      faceImage: PLAYER_STORY_BY_SLUG['moses-chowdari-gorrepati'].faceImage,
+      achievements: [],
+    },
+    {
+      name: 'Kayaan Vijay Marlecha',
+      wagrLogo,
+      wagrRank_Stableford: 343,
+      faceImage: PLAYER_STORY_BY_SLUG['kayaan-vijay'].faceImage,
+      achievements: [],
+    },
   ];
 
   return (
@@ -380,52 +494,32 @@ const Homepage = () => {
             </p>
           </motion.div>
 
-          {/* Text Content Above Video */}
+          {/* Text Content Above Instagram */}
           <motion.div variants={itemVariants} className="mb-14 px-4 sm:px-8">
             <p className="text-lg text-gray-800 leading-relaxed text-justify max-w-5xl mx-auto">
               Adaptive Golf Alliance Foundation is a registered non-profit organization committed to expanding access to golf for individuals with disabilities. We believe golf is more than a game — it builds confidence, independence, skill and a strong sense of community. Through partnerships with coaches, volunteers, schools and golf facilities, AGAF creates meaningful opportunities for participation at every level — from first swings to competitive play.
             </p>
           </motion.div>
 
-          {/* Video and Three Pillars Grid */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start lg:pl-16 xl:pl-20">
-            {/* Video Section - Two stacked frames */}
-            <motion.div variants={itemVariants} className="lg:col-span-6 flex flex-col gap-6 md:gap-7">
-              <div className="flex h-full flex-col gap-5 md:gap-6">
-                <div className="w-full bg-gray-900 rounded-xl overflow-hidden shadow-lg border-4 border-white h-[260px] md:h-[290px] lg:h-[280px]">
-                  <iframe
-                    width="100%"
-                    height="100%"
-                    src="https://www.youtube.com/embed/BwYduwm4rP0"
-                    title="USAGA Adaptive Golf"
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                  ></iframe>
-                </div>
-
-                <div className="w-full bg-gray-900 rounded-xl overflow-hidden shadow-lg border-4 border-white h-[260px] md:h-[290px] lg:h-[280px]">
-                  <iframe
-                    width="100%"
-                    height="100%"
-                    src="https://www.youtube.com/embed/3t9FSG7bjUo"
-                    title="Adaptive Golf Alliance Foundation"
-                    loading="lazy"
-                    referrerPolicy="strict-origin-when-cross-origin"
-                    frameBorder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="w-full h-full"
-                  ></iframe>
-                </div>
-              </div>
+          {/* Instagram and Three Pillars Grid */}
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <motion.div variants={itemVariants} className="lg:col-span-7">
+              <h3 className="text-xl font-quicksand text-primary-blue font-bold mb-5 text-center">
+                Latest from Instagram
+              </h3>
+              <InstagramFeed />
+              <a
+                href="https://www.instagram.com/adaptivegolfalliance/"
+                target="_blank"
+                rel="noreferrer"
+                className="mt-4 inline-flex w-full justify-center font-semibold text-primary-green hover:text-primary-blue"
+              >
+                Visit @adaptivegolfalliance on Instagram
+              </a>
             </motion.div>
 
             {/* Three Pillars Section */}
-            <motion.div variants={itemVariants} className="lg:col-span-6 lg:pt-2">
+            <motion.div variants={itemVariants} className="lg:col-span-5 lg:pt-2">
               <h3 className="text-xl font-quicksand text-primary-blue font-bold mb-10">
                 Our mission comes to life through a three-stage pathway:
               </h3>
@@ -477,7 +571,7 @@ const Homepage = () => {
 
       {/* Faces of Adaptive Golf Section */}
       <motion.section variants={itemVariants} className="py-10 md:py-12 bg-[#e8ede6]">
-        <div className="container-custom">
+        <div className="container-custom" ref={facesPreviewSectionRef}>
           <motion.div variants={itemVariants} className="text-center mb-7 md:mb-8">
             <h2 className="text-4xl md:text-5xl font-quicksand text-primary-blue font-bold mb-3">
               Faces of Adaptive Golf
@@ -487,173 +581,181 @@ const Homepage = () => {
             </p>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="overflow-x-auto rounded-2xl border border-primary-blue/25 bg-[#f8f7f1] p-3 md:p-4 shadow-lg">
-            <table className="w-full min-w-[980px] border-collapse">
-              <thead>
-                <tr className="border-b-4 border-primary-blue/70">
-                  {facesOfAdaptiveGolf.map((athlete, index) => (
-                    <th
-                      key={athlete.name}
-                      className={`px-6 py-4 align-top ${index < facesOfAdaptiveGolf.length - 1 ? 'border-r-4 border-primary-blue/70' : ''}`}
-                    >
-                      <div className="flex flex-col items-center justify-start gap-3">
-                        <div className="flex items-start justify-center gap-3">
-                          <div className="flex flex-col items-center gap-1">
-                            {athlete.medalImage ? (
-                              <img
-                                src={athlete.medalImage}
-                                alt={athlete.medalAlt}
-                                className={`h-20 w-20 object-contain ${athlete.medalClassName || ''}`.trim()}
-                                loading="lazy"
-                                decoding="async"
-                                fetchPriority="low"
-                              />
-                            ) : null}
-                            {athlete.medalImage2 ? (
-                              <img
-                                src={athlete.medalImage2}
-                                alt={athlete.medalAlt2}
-                                className={`h-20 w-20 object-contain ${athlete.medalClassName || ''}`.trim()}
-                                loading="lazy"
-                                decoding="async"
-                                fetchPriority="low"
-                              />
-                            ) : null}
-                          </div>
-                          <span className="text-4xl md:text-5xl font-quicksand font-bold text-primary-blue leading-tight">
-                            {athlete.name}
-                          </span>
-                        </div>
+          <motion.div
+            variants={itemVariants}
+            className={`faces-preview-marquee group rounded-2xl border border-primary-blue/25 bg-[#f8f7f1] p-3 md:p-4 shadow-lg ${hasFacesRailStarted ? 'is-running' : ''}`}
+          >
+            <div className="faces-preview-track">
+              {[false, true].map((isDuplicate) => (
+                <div
+                  key={isDuplicate ? 'duplicate' : 'original'}
+                  className="faces-preview-panel"
+                  aria-hidden={isDuplicate}
+                >
+                  <table className="faces-preview-table w-full min-w-[980px] border-collapse">
+                    <thead>
+                      <tr className="border-b-4 border-primary-blue/70">
+                        {facesOfAdaptiveGolf.map((athlete) => (
+                          <th
+                            key={athlete.name}
+                            className="px-6 py-4 align-top border-r-4 border-primary-blue/70"
+                          >
+                            <div className="flex flex-col items-center justify-start gap-3">
+                              <div className="flex items-start justify-center gap-3">
+                                <div className="flex flex-col items-center gap-1">
+                                  {athlete.medalImage ? (
+                                    <img
+                                      src={athlete.medalImage}
+                                      alt={athlete.medalAlt}
+                                      className={`h-20 w-20 object-contain ${athlete.medalClassName || ''}`.trim()}
+                                      loading="lazy"
+                                      decoding="async"
+                                      fetchPriority="low"
+                                    />
+                                  ) : null}
+                                  {athlete.medalImage2 ? (
+                                    <img
+                                      src={athlete.medalImage2}
+                                      alt={athlete.medalAlt2}
+                                      className={`h-20 w-20 object-contain ${athlete.medalClassName || ''}`.trim()}
+                                      loading="lazy"
+                                      decoding="async"
+                                      fetchPriority="low"
+                                    />
+                                  ) : null}
+                                </div>
+                                <span className="text-4xl md:text-5xl font-quicksand font-bold text-primary-blue leading-tight">
+                                  {athlete.name}
+                                </span>
+                              </div>
 
-                        {athlete.wagrLogo ? (
-                          <div className="flex items-center gap-3 rounded-xl border border-primary-blue/20 bg-white/70 px-3 py-2">
-                            <img
-                              src={athlete.wagrLogo}
-                              alt="World Amateur Golf Ranking"
-                              className="h-10 w-auto"
-                              loading="lazy"
-                              decoding="async"
-                              fetchPriority="low"
-                            />
-                            <span className="text-base font-quicksand font-bold text-primary-blue">
-                              Rank Gross: {athlete.wagrRank_Gross}<br/>
-                              Rank Nett: {athlete.wagrRank_Nett}<br/>
-                              Rank Stableford: {athlete.wagrRank_Stableford}
-                            </span>
-                          </div>
-                        ) : null}
-                      </div>
-                    </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                <tr className="border-t-4 border-primary-blue/70">
-                  {facesOfAdaptiveGolf.map((athlete, index) => (
-                    <td
-                      key={`${athlete.name}-portrait`}
-                      className={`px-4 py-5 align-top ${index < facesOfAdaptiveGolf.length - 1 ? 'border-r-4 border-primary-blue/70' : ''}`}
-                    >
-                      <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-xl shadow-lg">
-                        <img
-                          src={athlete.faceImage}
-                          alt={athlete.name}
-                          className="w-full h-[340px] object-cover"
-                          style={{ objectPosition: athlete.faceImagePosition || 'center' }}
-                          loading="lazy"
-                          decoding="async"
-                          fetchPriority="low"
-                        />
-                      </div>
-                    </td>
-                  ))}
-                </tr>
-                <tr className="border-t-4 border-primary-blue/70">
-                  {facesOfAdaptiveGolf.map((athlete, index) => (
-                    <td
-                      key={`${athlete.name}-achievements`}
-                      className={`px-6 py-4 align-top ${index < facesOfAdaptiveGolf.length - 1 ? 'border-r-4 border-primary-blue/70' : ''}`}
-                    >
-                      <div className="flex flex-wrap items-center justify-center gap-5">
-                        {athlete.achievements.map((achievement) => (
-                          <div key={achievement.title} className="flex flex-col items-center gap-2">
-                            <img
-                              src={achievement.logo}
-                              alt={achievement.title}
-                              className={`${achievement.logoClassName} object-contain`}
-                              loading="lazy"
-                              decoding="async"
-                              fetchPriority="low"
-                            />
-                          </div>
+                              {athlete.wagrLogo ? (
+                                <div className="flex items-center gap-3 rounded-xl border border-primary-blue/20 bg-white/70 px-3 py-2">
+                                  <img
+                                    src={athlete.wagrLogo}
+                                    alt="World Amateur Golf Ranking"
+                                    className="h-10 w-auto"
+                                    loading="lazy"
+                                    decoding="async"
+                                    fetchPriority="low"
+                                  />
+                                  <span className="text-base font-quicksand font-bold text-primary-blue">
+                                    {athlete.wagrRank_Gross && <>Rank Gross: {athlete.wagrRank_Gross}<br /></>}
+                                    {athlete.wagrRank_Nett && <>Rank Nett: {athlete.wagrRank_Nett}<br /></>}
+                                    {athlete.wagrRank_Stableford && <>Rank Stableford: {athlete.wagrRank_Stableford}</>}
+                                  </span>
+                                </div>
+                              ) : null}
+                            </div>
+                          </th>
                         ))}
-                      </div>
-                    </td>
-                  ))}
-                </tr>
-              </tbody>
-            </table>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr className="border-t-4 border-primary-blue/70">
+                        {facesOfAdaptiveGolf.map((athlete) => (
+                          <td
+                            key={`${athlete.name}-portrait`}
+                            className="px-4 py-5 align-top border-r-4 border-primary-blue/70"
+                          >
+                            <div className="mx-auto w-full max-w-[300px] overflow-hidden rounded-xl shadow-lg">
+                              <img
+                                src={athlete.faceImage}
+                                alt={athlete.name}
+                                className="w-full h-[340px] object-cover"
+                                style={{ objectPosition: athlete.faceImagePosition || 'center' }}
+                                loading="lazy"
+                                decoding="async"
+                                fetchPriority="low"
+                              />
+                            </div>
+                          </td>
+                        ))}
+                      </tr>
+                      <tr className="border-t-4 border-primary-blue/70">
+                        {facesOfAdaptiveGolf.map((athlete) => (
+                          <td
+                            key={`${athlete.name}-achievements`}
+                            className="px-6 py-4 align-top border-r-4 border-primary-blue/70"
+                          >
+                            <div className="flex flex-wrap items-center justify-center gap-5">
+                              {athlete.achievements?.map((achievement) => (
+                                <div key={achievement.title} className="flex flex-col items-center gap-2">
+                                  <img
+                                    src={achievement.logo}
+                                    alt={achievement.title}
+                                    className={`${achievement.logoClassName} object-contain`}
+                                    loading="lazy"
+                                    decoding="async"
+                                    fetchPriority="low"
+                                  />
+                                </div>
+                              ))}
+                            </div>
+                          </td>
+                        ))}
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+              ))}
+            </div>
           </motion.div>
         </div>
       </motion.section>
 
-      {/* Pathways Section - 3 Box Tabbed Layout */}
+      {/* Adaptive Golf Videos */}
       <motion.section
         variants={itemVariants}
-        className="section-padding bg-gray-200"
+        ref={videoPreviewSectionRef}
+        className="py-14 md:py-16 bg-gray-200"
       >
-        <div className="container-custom">
-          {/* 3 Box Grid with Images and Links */}
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-y-10 lg:gap-y-12 gap-x-8 lg:gap-x-14 xl:gap-x-16 items-stretch">
-            {pathways.map((pathway, index) => (
-              <motion.div
-                key={pathway.id}
-                variants={itemVariants}
-                whileHover={{ y: -8, boxShadow: '0 20px 40px rgba(0,0,0,0.1)' }}
-                className="group cursor-pointer h-full"
-              >
-                <Link to={pathway.path} className="block h-full">
-                  <div className="bg-white rounded-lg overflow-hidden shadow-md h-full flex flex-col transition-all duration-300">
-                    {/* Image Container */}
-                    <div className="relative overflow-hidden h-72 lg:h-80 bg-gray-300">
+        <div className="container-custom overflow-hidden">
+          <div className={`video-preview-marquee group ${hasVideoRailStarted ? 'is-running' : ''}`}>
+            <div className="video-preview-track">
+              {loopingVideoPreviewItems.map((video, index) => (
+                <a
+                  key={`${video.id}-${index}`}
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  tabIndex={index >= videoPreviewItems.length ? -1 : undefined}
+                  aria-hidden={index >= videoPreviewItems.length}
+                  aria-label={`Watch ${video.title} on YouTube`}
+                  className="video-preview-card group/card"
+                >
+                  <article className="h-full overflow-hidden rounded-2xl bg-white shadow-md transition-transform duration-300 group-hover/card:-translate-y-1">
+                    <div className="relative h-64 overflow-hidden bg-gray-300 sm:h-72 lg:h-80">
                       <img
-                        src={pathway.image}
-                        alt={pathway.title}
-                        className="w-full h-full object-cover brightness-110 contrast-105 saturate-110 group-hover:scale-110 transition-transform duration-300"
-                        style={{ objectPosition: pathway.imagePosition || 'center' }}
+                        src={`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`}
+                        alt={video.title}
+                        className="h-full w-full object-cover transition-transform duration-500 group-hover/card:scale-105"
                         loading="lazy"
                         decoding="async"
                         fetchPriority="low"
                       />
-                      {/* Overlay */}
-                      <div className="absolute inset-0 bg-black/10 group-hover:bg-black/20 transition-colors duration-300" />
-                    </div>
-
-                    {/* Content Container */}
-                    <div className="p-7 flex-1 flex flex-col justify-between">
-                      {/* Title and Description */}
-                      <div>
-                        <h3 className="text-2xl font-quicksand font-bold text-primary-blue mb-3 group-hover:text-primary-green transition-colors duration-300 leading-snug">
-                          {pathway.title}
-                        </h3>
-                        <p className="text-gray-700 text-base leading-relaxed mb-4">
-                          {pathway.description}
-                        </p>
-                      </div>
-
-                      {/* CTA Button */}
-                      <div className="pt-4 border-t border-gray-200 mt-auto">
-                        <span className="inline-block text-cta-gold font-semibold group-hover:translate-x-2 transition-transform duration-300">
-                          {pathway.cta} →
+                      <span className="absolute inset-0 flex items-center justify-center bg-black/15 transition-colors group-hover/card:bg-black/30">
+                        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-white/95 text-primary-blue shadow-lg">
+                          <svg className="ml-1 h-6 w-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M8 5v14l11-7z" />
+                          </svg>
                         </span>
-                      </div>
+                      </span>
                     </div>
-                  </div>
-                </Link>
-              </motion.div>
-            ))}
+                    <div className="flex h-[200px] flex-col p-5 sm:p-6">
+                      <h3 className="video-preview-title text-xl font-quicksand font-bold text-primary-blue leading-snug">
+                        {video.title}
+                      </h3>
+                      <p className="video-preview-description mt-3 text-base text-gray-700 leading-relaxed">
+                        {video.description}
+                      </p>
+                      <span className="mt-auto pt-3 text-sm font-semibold text-primary-green">Watch on YouTube ↗</span>
+                    </div>
+                  </article>
+                </a>
+              ))}
+            </div>
           </div>
-
         </div>
       </motion.section>
 

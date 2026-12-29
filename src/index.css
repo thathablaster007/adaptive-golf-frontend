@@ -129,12 +129,102 @@ code {
   flex: 0 0 auto;
 }
 
+.video-preview-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.video-preview-track {
+  display: flex;
+  gap: 2.5rem;
+  width: max-content;
+  animation: none;
+}
+
+.video-preview-marquee.is-running .video-preview-track {
+  animation: videoPreviewScroll 48s linear infinite;
+}
+
+.video-preview-marquee:hover .video-preview-track,
+.video-preview-marquee:focus-within .video-preview-track {
+  animation-play-state: paused;
+}
+
+.video-preview-card {
+  width: clamp(340px, 32vw, 430px);
+  flex: 0 0 auto;
+}
+
+.video-preview-title,
+.video-preview-description {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.video-preview-title {
+  -webkit-line-clamp: 2;
+}
+
+.video-preview-description {
+  -webkit-line-clamp: 3;
+}
+
+.faces-preview-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.faces-preview-track {
+  display: flex;
+  gap: 0;
+  width: max-content;
+  animation: none;
+}
+
+.faces-preview-marquee.is-running .faces-preview-track {
+  animation: facesPreviewScroll 72s linear infinite;
+}
+
+.faces-preview-marquee:hover .faces-preview-track {
+  animation-play-state: paused;
+}
+
+.faces-preview-panel {
+  flex: 0 0 max-content;
+}
+
+.faces-preview-table {
+  width: 3240px;
+  table-layout: fixed;
+}
+
 @keyframes blogPreviewScroll {
   from {
     transform: translateX(0);
   }
   to {
     transform: translateX(calc(-50% - 1.25rem));
+  }
+}
+
+@keyframes videoPreviewScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-50% - 1.25rem));
+  }
+}
+
+@keyframes facesPreviewScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
   }
 }
 
@@ -151,6 +241,22 @@ code {
     width: clamp(240px, 68vw, 330px);
   }
 
+  .video-preview-track {
+    gap: 1.5rem;
+  }
+
+  .video-preview-marquee.is-running .video-preview-track {
+    animation-duration: 42s;
+  }
+
+  .video-preview-card {
+    width: clamp(300px, 68vw, 380px);
+  }
+
+  .faces-preview-marquee.is-running .faces-preview-track {
+    animation-duration: 60s;
+  }
+
   @keyframes blogPreviewScroll {
     from {
       transform: translateX(0);
@@ -158,6 +264,37 @@ code {
     to {
       transform: translateX(calc(-50% - 0.75rem));
     }
+  }
+
+  @keyframes videoPreviewScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(calc(-50% - 0.75rem));
+    }
+  }
+
+  @keyframes facesPreviewScroll {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blog-preview-marquee.is-running .blog-preview-track,
+  .video-preview-marquee.is-running .video-preview-track,
+  .faces-preview-marquee.is-running .faces-preview-track {
+    animation: none;
+  }
+
+  .video-preview-marquee,
+  .faces-preview-marquee {
+    overflow-x: auto;
   }
 }
 

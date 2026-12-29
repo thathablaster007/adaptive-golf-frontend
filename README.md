@@ -1,5 +1,25 @@
 # Getting Started with Create React App
 
+## Instagram feed setup (Vercel)
+
+The homepage feed uses a Vercel function to fetch recent media from the Instagram
+professional account. Add these server-side environment variables in the
+Vercel project settings:
+
+- `INSTAGRAM_USER_ID`: the professional account's Instagram user ID.
+- `INSTAGRAM_ACCESS_TOKEN`: the System-user access token generated through
+  Instagram API with Unified Login with the `instagram_basic` permission.
+
+Use Meta's Instagram API with Unified Login to generate the token and retrieve
+the account ID from `/me/assigned_instagram_accounts` using the `id` field.
+Unified Login requests use `graph.facebook.com`. Do not expose the access token
+in a `REACT_APP_` variable or commit it to the repository. After setting or
+updating either variable, redeploy the project. Tokens can stop working if
+access is revoked or the Instagram account is moved to another business
+portfolio.
+The Create React App development server does not run Vercel functions; use
+`vercel dev` to test the live feed locally.
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
