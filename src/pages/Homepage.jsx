@@ -187,8 +187,7 @@ const Homepage = () => {
     },
     {
       images: [heroImage2a, heroImage2b, heroImage2c, heroImage2d],
-      keepImagesTogether: true,
-      responsiveImageGrid: true,
+      desktopStitchedPanelCount: 4,
       topText: 'Every swing defines limits',
       bottomText: 'and defines possibility',
     },

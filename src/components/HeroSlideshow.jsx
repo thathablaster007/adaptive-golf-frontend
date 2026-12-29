@@ -15,7 +15,13 @@ const HeroSlideshow = ({ slides, autoPlay = true, autoPlayInterval = 6000 }) => 
   const transitionDuration = 0.55;
   const desktopBreakpoint = 960;
 
-  const stitchedPanelCount = viewportWidth >= desktopBreakpoint ? 3 : viewportWidth >= 640 ? 2 : 1;
+  const stitchedPanelCount = viewportWidth >= 1280
+    ? 4
+    : viewportWidth >= desktopBreakpoint
+      ? 3
+      : viewportWidth >= 640
+        ? 2
+        : 1;
 
   const renderedSlides = useMemo(() => {
     const expanded = [];
@@ -26,18 +32,10 @@ const HeroSlideshow = ({ slides, autoPlay = true, autoPlayInterval = 6000 }) => 
         return;
       }
 
-      if (slide.keepImagesTogether) {
-        expanded.push({
-          ...slide,
-          panelIndexes: slide.images.map((_, index) => index),
-        });
-        return;
-      }
-
       const desktopPanelCount = Number.isInteger(slide.desktopStitchedPanelCount)
         ? slide.desktopStitchedPanelCount
         : null;
-      const panelCountForSlide = viewportWidth >= desktopBreakpoint && desktopPanelCount
+      const panelCountForSlide = viewportWidth >= 1280 && desktopPanelCount
         ? Math.max(1, Math.min(desktopPanelCount, slide.images.length))
         : Math.max(1, Math.min(stitchedPanelCount, slide.images.length));
 
@@ -171,10 +169,7 @@ const HeroSlideshow = ({ slides, autoPlay = true, autoPlayInterval = 6000 }) => 
         >
           <div className="absolute inset-0">
             {slide.images && slide.panelIndexes ? (
-              <div className={slide.responsiveImageGrid
-                ? 'grid h-full w-full grid-cols-2 md:grid-cols-4'
-                : 'h-full w-full flex'}
-              >
+              <div className="h-full w-full flex">
                 {slide.panelIndexes.map((idx) => {
                   const panelWidthPercent = 100 / slide.panelIndexes.length;
 
@@ -182,7 +177,7 @@ const HeroSlideshow = ({ slides, autoPlay = true, autoPlayInterval = 6000 }) => 
                   <div
                     key={`${index}-${idx}`}
                     className="hero-slide-panel relative h-full shrink-0"
-                    style={slide.responsiveImageGrid ? undefined : {
+                    style={{
                       flexBasis: `${panelWidthPercent}%`,
                       maxWidth: `${panelWidthPercent}%`,
                     }}
