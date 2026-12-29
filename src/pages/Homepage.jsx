@@ -556,7 +556,7 @@ const Homepage = () => {
                 </motion.div>
               </div>
 
-              <motion.div variants={itemVariants} className="mt-10">
+              <motion.div variants={itemVariants} className="mt-10 lg:mt-[5.5rem]">
                 <Link
                   to={ROUTES.whatIsAdaptiveGolf}
                   className="inline-flex items-center justify-center rounded-xl bg-primary-green px-7 py-3 text-base text-white font-quicksand font-semibold shadow-md hover:bg-opacity-90 transition-colors duration-300"

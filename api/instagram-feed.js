@@ -1,7 +1,10 @@
 const GRAPH_API_VERSION = 'v27.0';
-const POST_LIMIT = 9;
-const MEDIA_FIELDS =
+const FETCH_LIMIT = 25;
+const RESPONSE_LIMIT = 9;
+const OWN_MEDIA_FIELDS =
   'id,media_type,media_url,permalink,thumbnail_url,timestamp,children{media_type,media_url,thumbnail_url}';
+const COLLAB_MEDIA_FIELDS =
+  'id,media_type,media_url,permalink,thumbnail_url,timestamp';
 
 const getHttpsUrl = (value) => {
   if (typeof value !== 'string') return null;
@@ -30,7 +33,7 @@ const mapMedia = (media) => {
   const imageUrl =
     preview?.media_type === 'VIDEO'
       ? preview.thumbnail_url || media.thumbnail_url
-      : preview?.media_url || media.thumbnail_url;
+      : preview?.media_url || media.media_url || media.thumbnail_url;
   const permalink = getInstagramPermalink(media.permalink);
   const safeImageUrl = getHttpsUrl(imageUrl);
 
@@ -43,6 +46,34 @@ const mapMedia = (media) => {
     mediaType: media.media_type,
     timestamp: media.timestamp,
   };
+};
+
+const getLatestFirst = (first, second) => {
+  const firstTimestamp = Date.parse(first.timestamp || '') || 0;
+  const secondTimestamp = Date.parse(second.timestamp || '') || 0;
+  return secondTimestamp - firstTimestamp;
+};
+
+const requestMedia = async (userId, edge, fields, accessToken) => {
+  const query = new URLSearchParams({
+    fields,
+    limit: String(FETCH_LIMIT),
+    access_token: accessToken,
+  });
+  const endpoint = `https://graph.facebook.com/${GRAPH_API_VERSION}/${encodeURIComponent(
+    userId
+  )}/${edge}?${query.toString()}`;
+  const response = await fetch(endpoint, { signal: AbortSignal.timeout(10000) });
+  const result = await response.json();
+
+  if (!response.ok || result.error || !Array.isArray(result.data)) {
+    const error = new Error(`Instagram ${edge} request failed`);
+    error.status = response.status;
+    error.code = result.error?.code || 'invalid_response';
+    throw error;
+  }
+
+  return result.data;
 };
 
 module.exports = async function handler(req, res) {
@@ -58,39 +89,42 @@ module.exports = async function handler(req, res) {
     return res.status(503).json({ error: 'instagram_feed_not_configured' });
   }
 
-  const query = new URLSearchParams({
-    fields: MEDIA_FIELDS,
-    limit: String(POST_LIMIT),
-    access_token: accessToken,
-  });
-  const endpoint = `https://graph.facebook.com/${GRAPH_API_VERSION}/${encodeURIComponent(
-    userId
-  )}/media?${query.toString()}`;
-
   try {
-    const response = await fetch(endpoint, { signal: AbortSignal.timeout(10000) });
-    const result = await response.json();
+    const ownMedia = await requestMedia(userId, 'media', OWN_MEDIA_FIELDS, accessToken);
+    let collaborativeMedia = [];
 
-    if (!response.ok || result.error || !Array.isArray(result.data)) {
+    try {
+      collaborativeMedia = await requestMedia(
+        userId,
+        'collaborative_media',
+        COLLAB_MEDIA_FIELDS,
+        accessToken
+      );
+    } catch (error) {
       console.error(
-        `Instagram Graph API request failed with status ${response.status} (code ${
-          result.error?.code || 'invalid_response'
+        `Instagram collaborative media request failed with status ${error.status || 'unknown'} (code ${
+          error.code || error.name || 'unknown_error'
         }).`
       );
-      return res.status(502).json({ error: 'instagram_feed_unavailable' });
     }
 
-    const posts = result.data
+    const posts = [...ownMedia, ...collaborativeMedia]
       .map(mapMedia)
       .filter(Boolean)
-      .sort((first, second) => {
-        return new Date(second.timestamp).getTime() - new Date(first.timestamp).getTime();
-      });
+      .filter((post, index, allPosts) => {
+        return allPosts.findIndex((candidate) => candidate.id === post.id) === index;
+      })
+      .sort(getLatestFirst)
+      .slice(0, RESPONSE_LIMIT);
 
-    res.setHeader('Cache-Control', 's-maxage=900, stale-while-revalidate=3600');
+    res.setHeader('Cache-Control', 's-maxage=300, stale-while-revalidate=300');
     return res.status(200).json({ posts });
   } catch (error) {
-    console.error(`Instagram feed request failed (${error.name || 'unknown error'}).`);
+    console.error(
+      `Instagram feed request failed with status ${error.status || 'unknown'} (code ${
+        error.code || error.name || 'unknown_error'
+      }).`
+    );
     return res.status(502).json({ error: 'instagram_feed_unavailable' });
   }
 };

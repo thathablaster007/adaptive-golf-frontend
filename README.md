@@ -3,7 +3,7 @@
 ## Instagram feed setup (Vercel)
 
 The homepage feed uses a Vercel function to fetch recent media from the Instagram
-professional account. Add these server-side environment variables in the
+professional account, including accepted collaboration posts. Add these server-side environment variables in the
 Vercel project settings:
 
 - `INSTAGRAM_USER_ID`: the professional account's Instagram user ID.
