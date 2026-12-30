@@ -795,7 +795,7 @@ export const PLAYER_STORIES = [
     quoteAttribution: 'Vishwa Vardhan Bhati',
     accolades: [
       {
-        eventTitle: 'Indian Adaptive Open 2026',
+        eventTitle: 'Indian Adaptive Open 2026 (1-3 June)',
         sections: [
           {
             title: '18H Stableford',
@@ -871,7 +871,7 @@ export const PLAYER_STORIES = [
     quoteAttribution: 'Lt Col Vipin Bais',
     accolades: [
       {
-        eventTitle: 'Indian Adaptive Open 2026',
+        eventTitle: 'Indian Adaptive Open 2026 (1-3 June)',
         sections: [
           {
             title: '9H Stableford',
@@ -1040,11 +1040,20 @@ export const PLAYER_STORIES = [
     quoteAttribution: 'Ankush Saha',
     accolades: [
       {
-        eventTitle: 'Indian Adaptive Open 2026',
+        eventTitle: 'Indian Adaptive Open 2026 (1-3 June)',
         sections: [
           {
             title: '18H Stableford',
             items: ['2 Runner Up - Ankush Saha'],
+          },
+        ],
+      },
+      {
+        eventTitle: '2nd India Adaptive Golf Open 2026 (11-12 November)',
+        sections: [
+          {
+            title: 'Disability Category - Best Performance (Gross Score)',
+            items: ['Intellectual Disability - Ankush Saha'],
           },
         ],
       },
@@ -1134,11 +1143,20 @@ export const PLAYER_STORIES = [
     quoteAttribution: 'Sundeep Rao',
     accolades: [
       {
-        eventTitle: 'Indian Adaptive Open 2026',
+        eventTitle: 'Indian Adaptive Open 2026 (1-3 June)',
         sections: [
           {
             title: 'Category Prizes',
             items: ['Visual/Blind - Sundeep Rao'],
+          },
+        ],
+      },
+      {
+        eventTitle: '2nd India Adaptive Golf Open 2026 (11-12 November)',
+        sections: [
+          {
+            title: 'Disability Category - Best Performance (Gross Score)',
+            items: ['Visual Impairment/Blind - Thumbe Sundeep Rao'],
           },
         ],
       },
@@ -1182,7 +1200,7 @@ export const PLAYER_STORIES = [
     quoteAttribution: 'Nandan’s family',
     accolades: [
       {
-        eventTitle: 'Indian Adaptive Open 2026',
+        eventTitle: 'Indian Adaptive Open 2026 (1-3 June)',
         sections: [
           {
             title: '18H Stableford',
@@ -1199,11 +1217,11 @@ export const PLAYER_STORIES = [
         ],
       },
       {
-        eventTitle: '2nd India Adaptive Golf Open 2026',
+        eventTitle: '2nd India Adaptive Golf Open 2026 (11-12 November)',
         sections: [
           {
             title: 'Stableford',
-            items: ['Winner - Nandan Sadanand'],
+            items: ['Winner - Nandan Sadanand (Intellectual Disability)'],
           },
         ],
       },
@@ -1556,6 +1574,17 @@ export const PLAYER_STORIES = [
         ],
       },
     ],
+    accolades: [
+      {
+        eventTitle: '2nd India Adaptive Golf Open 2026 (11-12 November)',
+        sections: [
+          {
+            title: 'Net Stroke Play',
+            items: ['Runner Up - Col Ravinder Kumar Chauhan (Amputee)'],
+          },
+        ],
+      },
+    ],
   },
   {
     slug: 'mihaan-dhall',
@@ -1707,6 +1736,17 @@ export const PLAYER_STORIES = [
         heading: "Follow Adithya's Journey",
         paragraphs: ['Follow Adithya on Instagram: @thekeyianoman'],
         instagramUrl: 'https://www.instagram.com/thekeyianoman/',
+      },
+    ],
+    accolades: [
+      {
+        eventTitle: '2nd India Adaptive Golf Open 2026 (11-12 November)',
+        sections: [
+          {
+            title: 'Stableford',
+            items: ['Runner Up - Adithya Venkatesh (Intellectual Disability)'],
+          },
+        ],
       },
     ],
   },
@@ -1866,7 +1906,7 @@ export const PLAYER_STORIES = [
     ],
     accolades: [
       {
-        eventTitle: 'Indian Adaptive Open 2026',
+        eventTitle: 'Indian Adaptive Open 2026 (1-3 June)',
         sections: [
           {
             title: 'Fun Team Event',
@@ -1967,11 +2007,15 @@ export const PLAYER_STORIES = [
         ],
       },
       {
-        eventTitle: '2nd India Adaptive Golf Open 2026',
+        eventTitle: '2nd India Adaptive Golf Open 2026 (11-12 November)',
         sections: [
           {
             title: 'Net Stroke Play',
-            items: ['Winner - Brig. Rajender Singh Rawat'],
+            items: ['Winner - Brig. Rajender Singh Rawat (Retd) (Amputee)'],
+          },
+          {
+            title: 'Disability Category - Best Performance (Gross Score)',
+            items: ['Physical Disability - Brig. Rajender Singh Rawat (Retd)'],
           },
         ],
       },
