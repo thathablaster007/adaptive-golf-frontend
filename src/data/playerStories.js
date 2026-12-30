@@ -1057,6 +1057,37 @@ export const PLAYER_STORIES = [
           },
         ],
       },
+      {
+        eventTitle: 'Special Olympics World Games',
+        sections: [
+          {
+            title: 'Golf',
+            items: [
+              'Fourth Place - Los Angeles 2015',
+              'Silver Medal - Abu Dhabi 2019',
+              'Gold Medal - Berlin 2023 Individual Skills Competition',
+            ],
+          },
+        ],
+      },
+      {
+        eventTitle: 'Asia Pacific Golf Masters 2014',
+        sections: [
+          {
+            title: 'Golf',
+            items: ['Gold Medal - Team event, Macau'],
+          },
+        ],
+      },
+      {
+        eventTitle: 'Individual Stroke Play 2015',
+        sections: [
+          {
+            title: 'Golf',
+            items: ['Silver Medal'],
+          },
+        ],
+      },
     ],
     inlineImages: [
       {
@@ -1167,6 +1198,15 @@ export const PLAYER_STORIES = [
           },
         ],
       },
+      {
+        eventTitle: '2nd India Adaptive Golf Open 2026',
+        sections: [
+          {
+            title: 'Stableford',
+            items: ['Winner - Nandan Sadanand'],
+          },
+        ],
+      },
     ],
     inlineImages: [
       {
@@ -1248,6 +1288,33 @@ export const PLAYER_STORIES = [
     quote:
       '“True ability is not measured by limitations, but by the courage to rise beyond them.”',
     quoteAttribution: 'Ranveer Singh Saini',
+    accolades: [
+      {
+        eventTitle: 'Special Olympics World Games',
+        sections: [
+          {
+            title: 'Golf',
+            items: [
+              'Gold Medal - Los Angeles 2015',
+              'Silver Medal - Abu Dhabi 2019',
+              'Gold Medal - Berlin 2023',
+            ],
+          },
+        ],
+      },
+      {
+        eventTitle: 'National and international golf',
+        sections: [
+          {
+            title: 'Career achievements',
+            items: [
+              '13-time National Champion',
+              'Multiple-time medallist at the Golf Masters Macau',
+            ],
+          },
+        ],
+      },
+    ],
     inlineImages: [
       {
         afterParagraphIndex: 2,
@@ -1887,6 +1954,26 @@ export const PLAYER_STORIES = [
         afterParagraphIndex: 14,
         src: rajenderImageThree,
         alt: 'Brig. Rajender Singh Rawat playing adaptive golf',
+      },
+    ],
+    accolades: [
+      {
+        eventTitle: 'IWAS World Games 2009',
+        sections: [
+          {
+            title: 'Golf',
+            items: ['Gold Medal - Individual event', 'Gold Medal - Team event'],
+          },
+        ],
+      },
+      {
+        eventTitle: '2nd India Adaptive Golf Open 2026',
+        sections: [
+          {
+            title: 'Net Stroke Play',
+            items: ['Winner - Brig. Rajender Singh Rawat'],
+          },
+        ],
       },
     ],
   },

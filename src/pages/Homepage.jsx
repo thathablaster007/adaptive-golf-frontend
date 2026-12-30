@@ -376,7 +376,7 @@ const Homepage = () => {
       faceImagePosition: 'center 12%',
       achievements: [
         {
-          title: 'Special Plympics Bharat National Trials',
+          title: 'Special Olympics Bharat National Trials',
           logo: logoSpecialOlympics,
           logoClassName: 'h-24 w-auto',
         },

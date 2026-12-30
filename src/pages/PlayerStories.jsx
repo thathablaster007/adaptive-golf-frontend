@@ -2,10 +2,14 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { PLAYER_STORIES } from '../data/playerStories';
+import vishwaFeaturedImage from '../edga vishwa.png';
+import edgaLogo from '../edga_2022.png';
 
 const PlayerStories = () => {
   const [activeTag, setActiveTag] = useState('All');
   const [searchTerm, setSearchTerm] = useState('');
+  const featuredStory = PLAYER_STORIES.find((story) => story.slug === 'vishwa-vardhan-bhati');
+  const edgaStoryUrl = 'https://www.edgagolf.com/profiles/vishwa-vardhan-bhati/';
 
   const tagOptions = ['All', ...new Set(PLAYER_STORIES.flatMap((story) => story.disabilityTags))];
 
@@ -55,7 +59,51 @@ const PlayerStories = () => {
         </div>
       </motion.section>
 
-      <motion.section variants={itemVariants} className="section-padding">
+      <motion.section variants={itemVariants} className="bg-[#f8f7f2] pt-10 pb-5 md:pt-14 md:pb-6">
+        <div className="container-custom mx-auto max-w-5xl px-4 md:px-6">
+          <div className="mb-6 flex flex-wrap items-center justify-start gap-4 border-b border-primary-green/15 pb-5">
+            <h2 className="font-quicksand text-3xl font-bold text-primary-blue md:text-4xl">
+              Featured: Mulligan Stories
+            </h2>
+            <div className="rounded-lg bg-primary-blue px-3 py-2">
+              <img src={edgaLogo} alt="EDGA" className="h-10 w-auto object-contain" />
+            </div>
+          </div>
+
+          {featuredStory && (
+            <article className="group w-full max-w-lg overflow-hidden rounded-[1.5rem] border border-gray-100 bg-white shadow-[0_14px_40px_rgba(24,39,75,0.08)] transition-shadow duration-300 hover:shadow-[0_18px_50px_rgba(24,39,75,0.14)]">
+              <a href={edgaStoryUrl} target="_blank" rel="noreferrer" className="block h-full">
+                <div className="relative aspect-video overflow-hidden bg-primary-blue">
+                  <img
+                    src={vishwaFeaturedImage}
+                    alt="Vishwa Vardhan Bhati playing golf"
+                    className="h-full w-full object-contain"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+                <div className="space-y-4 p-6">
+                  <h3 className="font-quicksand text-xl font-bold leading-tight text-primary-blue transition-colors duration-200 group-hover:text-primary-green sm:whitespace-nowrap">
+                    Resilience: The boy who thrived with bat and ball
+                  </h3>
+                  <p className="font-quicksand text-sm font-semibold uppercase tracking-[0.12em] text-gray-800">
+                    Vishwa Vardhan Bhati
+                  </p>
+                  <p className="font-quicksand text-base leading-7 text-gray-600">
+                    After a life-changing accident at twelve, Vishwa rebuilt his life and returned to sport. Cricket came first; golf became a new passion and a stage for his determination.
+                  </p>
+                  <span className="inline-flex items-center gap-2 font-quicksand font-semibold text-primary-green transition-colors group-hover:text-primary-blue">
+                    More
+                    <span aria-hidden="true">→</span>
+                  </span>
+                </div>
+              </a>
+            </article>
+          )}
+        </div>
+      </motion.section>
+
+      <motion.section variants={itemVariants} className="section-padding !pt-6 lg:!pt-8">
         <div className="container-custom mx-auto max-w-7xl px-4 md:px-6">
           <div className="max-w-4xl border-b border-primary-green/15 pb-6 md:pb-8">
             <h2 className="font-quicksand text-3xl font-bold text-primary-blue md:text-4xl">Remarkable Individuals</h2>

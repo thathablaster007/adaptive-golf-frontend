@@ -11,6 +11,8 @@ import logoAbuDhabi2019 from '../unnamed (5).png';
 import logoCzech from '../Czech_logo.png';
 import logoMacao from '../macao logo.jpg';
 import logoSpecialOlympics from '../sob-1.png';
+import logoBerlin2023 from '../unnamed (4).png';
+import logoLosAngeles2015 from '../unnamed (7).png';
 import vishwaFaceImage from '../vishwa.jpeg';
 import vishwaMedalSilver from '../silver_medal.png';
 import vishwaWagrLogo from '../wagr_logo.png';
@@ -40,8 +42,19 @@ const PlayerStoryDetail = () => {
     visible: { opacity: 1, y: 0, transition: { duration: 0.32 } },
   };
 
-  const isVishwaStory = story.slug === 'vishwa-vardhan-bhati';
   const storySidebarConfigs = {
+    'vishwa-vardhan-bhati': {
+      medals: [{ src: vishwaMedalSilver, alt: 'Silver medal' }],
+      rankings: ['Rank Gross: 549', 'Rank Nett: 277', 'Rank Stableford: 247'],
+      faceImage: vishwaFaceImage,
+      faceImagePosition: 'center 10%',
+      achievements: [
+        { src: vishwaEnglandGolfLogo, alt: 'England Golf' },
+        { src: vishwaDaikinMadridOpenLogo, alt: 'Daikin Madrid Open' },
+        { src: vishwaCzechLogo, alt: 'EDGA' },
+        { src: logoDunkirk, alt: 'Dunkerque Golf Tournament' },
+      ],
+    },
     'ankush-saha': {
       medals: [
         { src: medalGold, alt: 'Gold medal' },
@@ -56,12 +69,39 @@ const PlayerStoryDetail = () => {
     },
     'nandan-s': {
       medals: [{ src: medalGold, alt: 'Gold medal' }],
+      rankings: ['Rank Nett: 636', 'Rank Stableford: 245'],
       faceImage: nandanHeroImage,
       faceImagePosition: 'center 12%',
       achievements: [
         { src: logoSpecialOlympics, alt: 'Special Olympics Bharat National Trials' },
         { src: logoMacao, alt: 'Macao Golf Masters Open 2025' },
       ],
+    },
+    'ranveer-singh-saini': {
+      medals: [{ src: medalGold, alt: 'Gold medal' }],
+      achievements: [
+        { src: logoBerlin2023, alt: 'Special Olympics World Games Berlin 2023' },
+        { src: logoLosAngeles2015, alt: 'Special Olympics World Games Los Angeles 2015' },
+      ],
+    },
+    'rajender-singh-rawat': {
+      medals: [
+        { src: medalGold, alt: 'Gold medal, individual event' },
+        { src: medalGold, alt: 'Gold medal, team event' },
+      ],
+      rankings: ['Rank Gross: 499', 'Rank Nett: 453'],
+    },
+    'col-ravinder-kumar-chauhan': {
+      rankings: ['Rank Gross: 580', 'Rank Nett: 483'],
+    },
+    'sundeep-rao': {
+      rankings: ['Rank Stableford: 333'],
+    },
+    'moses-chowdari-gorrepati': {
+      rankings: ['Rank Stableford: 343'],
+    },
+    'kayaan-vijay': {
+      rankings: ['Rank Stableford: 343'],
     },
   };
   const storySidebar = storySidebarConfigs[story.slug];
@@ -198,127 +238,56 @@ const PlayerStoryDetail = () => {
             </blockquote>
           )}
 
-          {story.accolades?.length > 0 && (
+          {(story.accolades?.length > 0 || storySidebar) && (
             <div className="mt-6 md:mt-8">
               <div className="overflow-hidden border-l-4 border-primary-green bg-white text-primary-blue shadow-[0_16px_44px_rgba(24,39,75,0.08)]">
-                <div className={isVishwaStory || storySidebar ? 'grid lg:grid-cols-[minmax(0,1fr)_320px]' : ''}>
-                  <div className="px-6 py-6 md:py-7">
-                    <p className="font-quicksand text-xl font-bold uppercase tracking-[0.12em] text-primary-green md:text-2xl">
-                      Accolades
-                    </p>
+                <div className={storySidebar ? 'grid lg:grid-cols-[minmax(0,1fr)_320px]' : ''}>
+                  {(story.accolades?.length > 0 || storySidebar) && (
+                    <div className="px-6 py-6 md:py-7">
+                      <p className="font-quicksand text-xl font-bold uppercase tracking-[0.12em] text-primary-green md:text-2xl">
+                        Accolades
+                      </p>
 
-                    <div className="mt-5 space-y-6 font-quicksand text-base leading-7 text-gray-700 md:mt-6 md:space-y-7 md:text-lg">
-                      {story.accolades.map((eventSection) => (
-                        <div key={eventSection.eventTitle ?? eventSection.title} className="space-y-4">
-                          <h3 className="font-quicksand text-2xl font-bold text-primary-blue md:text-[1.75rem]">
-                            {eventSection.eventTitle ?? eventSection.title}
-                          </h3>
+                      {!story.accolades?.length && storySidebar.rankings?.length > 0 && (
+                        <p className="mt-5 font-quicksand text-base leading-7 text-gray-700 md:text-lg">
+                          World Amateur Golf Ranking (WAGR): {storySidebar.rankings.join('; ')}
+                        </p>
+                      )}
 
-                          <div className="space-y-6">
-                            {(eventSection.sections ?? [eventSection]).map((prizeSection) => (
-                              <div key={prizeSection.title}>
-                                <h4 className="font-quicksand text-lg font-semibold text-primary-blue md:text-xl">
-                                  {prizeSection.title}
-                                </h4>
-                                <ul className="mt-3 space-y-1.5">
-                                  {prizeSection.items.map((item) => (
-                                    <li key={item}>{item}</li>
-                                  ))}
-                                </ul>
+                      {story.accolades?.length > 0 && (
+                        <div className="mt-5 space-y-6 font-quicksand text-base leading-7 text-gray-700 md:mt-6 md:space-y-7 md:text-lg">
+                          {story.accolades.map((eventSection) => (
+                            <div key={eventSection.eventTitle ?? eventSection.title} className="space-y-4">
+                              <h3 className="font-quicksand text-2xl font-bold text-primary-blue md:text-[1.75rem]">
+                                {eventSection.eventTitle ?? eventSection.title}
+                              </h3>
+
+                              <div className="space-y-6">
+                                {(eventSection.sections ?? [eventSection]).map((prizeSection) => (
+                                  <div key={prizeSection.title}>
+                                    <h4 className="font-quicksand text-lg font-semibold text-primary-blue md:text-xl">
+                                      {prizeSection.title}
+                                    </h4>
+                                    <ul className="mt-3 space-y-1.5">
+                                      {prizeSection.items.map((item) => (
+                                        <li key={item}>{item}</li>
+                                      ))}
+                                    </ul>
+                                  </div>
+                                ))}
                               </div>
-                            ))}
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  {isVishwaStory && (
-                    <aside className="border-t border-primary-blue/15 bg-[#faf8f2] px-5 py-5 lg:border-t-0 lg:border-l lg:border-primary-blue/20 lg:py-6">
-                      <div className="flex items-start justify-between gap-3">
-                        <img
-                          src={vishwaMedalSilver}
-                          alt="Silver medal"
-                          className="h-14 w-14 shrink-0 object-contain"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <h3 className="text-center font-quicksand text-3xl font-bold leading-tight text-[#2f6fa0] md:text-[2.7rem]">
-                          {story.name}
-                        </h3>
-                        <span className="h-14 w-14 shrink-0" aria-hidden="true" />
-                      </div>
-
-                      <div className="mt-5 flex justify-center">
-                        <div className="w-full max-w-[206px] rounded-2xl border border-[#d7dce1] bg-white px-4 py-3 shadow-sm">
-                          <div className="flex items-center gap-3">
-                            <img
-                              src={vishwaWagrLogo}
-                              alt="World Amateur Golf Ranking"
-                              className="h-12 w-12 object-contain"
-                              loading="lazy"
-                              decoding="async"
-                            />
-                            <div className="text-center text-[0.86rem] font-bold leading-[1.45] text-[#2f6fa0]">
-                              Rank Gross: 466<br />
-                              Rank Nett: 303<br />
-                              Rank Stableford: 184
                             </div>
-                          </div>
+                          ))}
                         </div>
-                      </div>
-
-                      <div className="mt-6 flex justify-center">
-                        <div className="w-full max-w-[250px] overflow-hidden rounded-[1.2rem] shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
-                          <img
-                            src={vishwaFaceImage}
-                            alt={story.name}
-                            className="h-[330px] w-full object-cover"
-                            style={{ objectPosition: 'center 10%' }}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        </div>
-                      </div>
-
-                      <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6 ">
-                        <img
-                          src={vishwaEnglandGolfLogo}
-                          alt="England Golf"
-                          className="h-20 w-auto object-contain"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <img
-                          src={vishwaDaikinMadridOpenLogo}
-                          alt="Daikin Madrid Open"
-                          className="h-20 w-auto object-contain"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <img
-                          src={vishwaCzechLogo}
-                          alt="EDGA"
-                          className="h-20 w-auto object-contain"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                        <img
-                          src={logoDunkirk}
-                          alt="Dunkerque Golf Tournament"
-                          className="h-20 w-auto object-contain"
-                          loading="lazy"
-                          decoding="async"
-                        />
-                      </div>
-                    </aside>
+                      )}
+                    </div>
                   )}
 
-                  {!isVishwaStory && storySidebar && (
+                  {storySidebar && (
                     <aside className="border-t border-primary-blue/15 bg-[#faf8f2] px-5 py-5 lg:border-t-0 lg:border-l lg:border-primary-blue/20 lg:py-6">
                       <div className="flex items-start justify-between gap-3">
-                        <div className="flex flex-col items-start gap-1">
-                          {storySidebar.medals.map((medal) => (
+                        <div className="flex min-w-14 flex-col items-start gap-1">
+                          {(storySidebar.medals ?? []).map((medal) => (
                             <img
                               key={medal.alt}
                               src={medal.src}
@@ -335,31 +304,58 @@ const PlayerStoryDetail = () => {
                         <span className="h-14 w-14 shrink-0" aria-hidden="true" />
                       </div>
 
+                      {storySidebar.rankings?.length > 0 && (
+                        <div className="mt-5 flex justify-center">
+                          <div className="w-full max-w-[206px] rounded-2xl border border-[#d7dce1] bg-white px-4 py-3 shadow-sm">
+                            <div className="flex items-center gap-3">
+                              <img
+                                src={vishwaWagrLogo}
+                                alt="World Amateur Golf Ranking"
+                                className="h-12 w-12 shrink-0 object-contain"
+                                loading="lazy"
+                                decoding="async"
+                              />
+                              <div className="text-center text-[0.86rem] font-bold leading-[1.45] text-[#2f6fa0]">
+                                {storySidebar.rankings.map((ranking) => (
+                                  <div key={ranking}>{ranking}</div>
+                                ))}
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      )}
+
                       <div className="mt-6 flex justify-center">
                         <div className="w-full max-w-[250px] overflow-hidden rounded-[1.2rem] shadow-[0_8px_24px_rgba(0,0,0,0.16)]">
                           <img
-                            src={storySidebar.faceImage}
+                            src={storySidebar.faceImage ?? story.faceImage}
                             alt={story.name}
                             className="h-[330px] w-full object-cover"
-                            style={{ objectPosition: storySidebar.faceImagePosition || 'center' }}
+                            style={{
+                              objectPosition:
+                                storySidebar.faceImagePosition ??
+                                (story.faceImagePosition === 'top-small' ? '50% 18%' : story.faceImagePosition ?? 'center'),
+                            }}
                             loading="lazy"
                             decoding="async"
                           />
                         </div>
                       </div>
 
-                      <div className="mt-6 flex items-center justify-center gap-4 sm:gap-6">
-                        {storySidebar.achievements.map((achievement) => (
-                          <img
-                            key={achievement.alt}
-                            src={achievement.src}
-                            alt={achievement.alt}
-                            className="h-20 w-auto object-contain"
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        ))}
-                      </div>
+                      {storySidebar.achievements?.length > 0 && (
+                        <div className="mt-6 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+                          {storySidebar.achievements.map((achievement) => (
+                            <img
+                              key={achievement.alt}
+                              src={achievement.src}
+                              alt={achievement.alt}
+                              className="h-20 w-auto object-contain"
+                              loading="lazy"
+                              decoding="async"
+                            />
+                          ))}
+                        </div>
+                      )}
                     </aside>
                   )}
                 </div>
